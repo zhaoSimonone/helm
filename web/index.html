@@ -3245,15 +3245,15 @@ button.plot-key:hover { color: var(--text); }
 .focus-right .plot-next:empty { display: none; }
 .focus-right .plot-next-label { padding: 0 4px 6px; }
 .focus-right .plot-next-item {
-  flex: none; display: grid; grid-template-columns: 30px minmax(0, 1fr); column-gap: 6px; align-items: baseline;
-  padding: 6px 4px; border: 0; border-top: 1px solid var(--border); background: transparent;
+  flex: none; display: grid; grid-template-columns: 30px minmax(0, 1fr) auto; column-gap: 6px; align-items: baseline;
+  padding: 5px 4px; border: 0; border-top: 1px solid var(--border); background: transparent;
   color: var(--text-2); font-family: inherit; font-size: 12px; text-align: left; cursor: pointer;
   transition: background-color 150ms ease;
 }
 .focus-right .plot-next-item:hover { background: var(--subtle); }
-.focus-right .plot-next-idx { grid-row: 1 / span 2; align-self: center; font-family: var(--mono); font-size: 11px; color: var(--text-3); }
-.focus-right .plot-next-title { grid-column: 2; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--text); font-weight: 550; }
-.focus-right .plot-next-meta { grid-column: 2; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 10.5px; color: var(--text-3); }
+.focus-right .plot-next-idx { font-family: var(--mono); font-size: 11px; color: var(--text-3); }
+.focus-right .plot-next-title { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--text); font-weight: 550; }
+.focus-right .plot-next-meta { font-size: 10.5px; color: var(--text-3); white-space: nowrap; }
 
 /* 中央：圆形舰队态势 */
 .plot-dial {
@@ -3321,6 +3321,9 @@ button.plot-key:hover { color: var(--text); }
   .cockpit-main { min-height: 452px; }
   .cmd-focus { --dial: 372px; padding: 30px 18px 14px; column-gap: 18px; }
   .focus-left .cmd-title { font-size: 21px; }
+  .fleet-grid-head, .fleet-grid-row { grid-template-columns: minmax(0, 1fr) 34px 40px 32px 36px; column-gap: 2px; }
+  .fleet-grid-row .fg-num { font-size: 11px; }
+  .focus-right .plot-next-meta { display: none; }
 }
 @media (max-width: 900px) {
   .cockpit-main { min-height: 0; padding: 10px; }
@@ -3930,15 +3933,31 @@ function tryPlanRings(groups, radii, cand, force) {
   return plan.length ? plan : null;
 }
 
-// 逐个候选（单元由大到小）试排，放得下就用第一个放得下的方案
+// 逐个候选（单元由大到小）试排，放得下就用第一个放得下的方案；
+// 圈数少于可用圈数时把圈距拉开，让最外一圈正好落在刻度环上
 function planRings(groups, opt) {
-  const radii = [];
-  for (let r = opt.first; r <= opt.maxR + 0.01; r += opt.spacing) radii.push(r);
-  for (const cand of opt.candidates) {
-    const plan = tryPlanRings(groups, radii, cand, false);
-    if (plan) return plan;
+  const build = spacing => {
+    const radii = [];
+    for (let r = opt.first; r <= opt.maxR + 0.01; r += spacing) radii.push(r);
+    for (const cand of opt.candidates) {
+      const plan = tryPlanRings(groups, radii, cand, false);
+      if (plan) return plan;
+    }
+    return null;
+  };
+  let plan = build(opt.spacing);
+  if (!plan) {
+    const radii = [];
+    for (let r = opt.first; r <= opt.maxR + 0.01; r += opt.spacing) radii.push(r);
+    return tryPlanRings(groups, radii, opt.candidates[opt.candidates.length - 1], true);
   }
-  return tryPlanRings(groups, radii, opt.candidates[opt.candidates.length - 1], true);
+  const maxRings = Math.floor((opt.maxR - opt.first) / opt.spacing) + 1;
+  if (plan.length > 1 && plan.length < maxRings) {
+    const spread = (opt.maxR - opt.first) / (plan.length - 1);
+    const wider = build(spread);
+    if (wider && wider.length === plan.length) plan = wider;
+  }
+  return plan;
 }
 
 function plotUnitClass(s) {
@@ -4383,7 +4402,7 @@ function renderFleetPlot(inScope, focus) {
       if (last && last.lane === ring.lane) last.r = ring.r; else bands.push({ lane: ring.lane, r: ring.r });
     });
     bands.slice().reverse().forEach(b => {
-      g += `<circle cx="${c}" cy="${c}" r="${(b.r + opt.spacing / 2).toFixed(1)}" style="fill:${bandColor[b.lane]};fill-opacity:.06"/>`;
+      g += `<circle cx="${c}" cy="${c}" r="${(b.r + opt.spacing / 2).toFixed(1)}" style="fill:${bandColor[b.lane]};fill-opacity:.085"/>`;
     });
     g += `<circle cx="${c}" cy="${c}" r="${bezel}" fill="none" stroke="currentColor" stroke-opacity="0.18" stroke-width="1"/>`;
     for (let d = 0; d < 360; d += 15) {
