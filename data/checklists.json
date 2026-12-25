@@ -1,0 +1,38 @@
+[
+  {
+    "id": "android-blue-screen",
+    "title": "安卓真机防蓝屏",
+    "content": "安卓真机防蓝屏：检查 WebGL/Canvas 上下文创建、纹理尺寸上限与资源异步加载异常兜底。",
+    "tags": [
+      "android",
+      "stability"
+    ]
+  },
+  {
+    "id": "android-fps-budget",
+    "title": "安卓低端机帧率预算",
+    "content": "安卓低端机帧率优化：控制同屏粒子与阴影滤镜开销，避免每帧重复离屏渲染，保证稳定 30~60fps。",
+    "tags": [
+      "android",
+      "performance"
+    ]
+  },
+  {
+    "id": "yoola-hide-debug",
+    "title": "隐藏调试浮层 (#debug-capsule / vConsole)",
+    "content": "Yoola 平台打包规范：平台运行时模式下必须隐藏 #debug-capsule、#debug-rotate 与 vConsole 等调试浮层（0x0 / display:none），仅本地调试保留。",
+    "tags": [
+      "yoola",
+      "package"
+    ]
+  },
+  {
+    "id": "yoola-save-toast-and-difficulty",
+    "title": "存档提示与关卡难度梯度",
+    "content": "体验与变现规范：避免「本次进度暂未保存」提示条常驻不消失；后几关需显著拉开难度梯度以引导玩家看激励视频获取攻略。",
+    "tags": [
+      "yoola",
+      "ux"
+    ]
+  }
+]

@@ -1,0 +1,311 @@
+#!/usr/bin/env python3
+"""helm - unified CLI for Helm fleet management (text or --json output).
+
+Commands:
+  helm status [--json] [--url URL]
+  helm reply <index_or_uid> "<message>" [--checklist id1,id2] [--dry-run]
+  helm reply <index><choice>            # e.g. `helm reply 1选B`
+  helm watch <uid> --level L1|L2|L3|off
+  helm dispatch --agent codex --cwd <dir> [--subdir <name>] [--thread <id>]
+                [--worktree] [--watch L2] [--checklist a,b] --prompt "<text>" [--dry-run]
+  helm broadcast --uids <u1,u2|autopilot|all> [--message "<text>"] [--checklist id1,id2] [--dry-run]
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import os
+import sys
+import urllib.error
+import urllib.request
+
+DEFAULT_URL = os.environ.get("HELM_URL") or f"http://{os.environ.get('HELM_HOST', '127.0.0.1')}:{os.environ.get('HELM_PORT', '8765')}"
+
+
+def http_request(base_url: str, method: str, path: str, payload: dict | None = None, timeout: float = 60.0) -> dict:
+    url = base_url.rstrip("/") + path
+    data = json.dumps(payload, ensure_ascii=False).encode("utf-8") if payload is not None else None
+    req = urllib.request.Request(url, data=data, method=method)
+    if data is not None:
+        req.add_header("Content-Type", "application/json; charset=utf-8")
+    try:
+        with urllib.request.urlopen(req, timeout=timeout) as resp:
+            body = resp.read().decode("utf-8")
+            return json.loads(body) if body else {}
+    except urllib.error.HTTPError as e:
+        raw = e.read().decode("utf-8", errors="replace")
+        try:
+            parsed = json.loads(raw)
+            parsed.setdefault("http_status", e.code)
+            return parsed
+        except Exception:
+            return {"ok": False, "error": f"HTTP {e.code}: {raw[:300]}"}
+    except urllib.error.URLError as e:
+        raise SystemExit(
+            f"无法连接 Helm 服务 ({url}): {e.reason}\n请先运行 ./start.sh 启动服务，或通过 --url 指定服务地址。"
+        )
+
+
+def fetch_overview(args) -> dict:
+    try:
+        return http_request(args.url, "GET", "/api/overview", timeout=60)
+    except SystemExit:
+        if args.command != "status":
+            raise
+        # Read-only local fallback when server is not running
+        from helm_server import HelmCore
+        core = HelmCore(enable_watch=False)
+        return core.overview(force=True)
+
+
+def resolve_target(ov: dict, ref: str) -> tuple[str | None, str | None]:
+    """Resolve index in needs_attention lane, exact uid, or bare session_id."""
+    ref = str(ref).strip()
+    if ref.isdigit():
+        idx = int(ref)
+        attn = ov.get("lanes", {}).get("needs_attention", [])
+        if 1 <= idx <= len(attn):
+            return attn[idx - 1]["uid"], None
+        return None, f"编号 {idx} 超出【等你拍板】范围（当前共 {len(attn)} 项）"
+    for s in ov.get("sessions", []):
+        if s.get("uid") == ref:
+            return s["uid"], None
+    matches = [s for s in ov.get("sessions", []) if s.get("session_id") == ref or s.get("session_id", "").startswith(ref)]
+    if len(matches) == 1:
+        return matches[0]["uid"], None
+    if len(matches) > 1:
+        return None, f"会话标识 `{ref}` 匹配到 {len(matches)} 个会话，请使用完整 `provider:session_id`"
+    return None, f"未找到会话 `{ref}`"
+
+
+def cmd_status(args) -> int:
+    ov = fetch_overview(args)
+    if args.json:
+        # Emit a compact, stable JSON structure suited for MiniMax Code consumption
+        summary = {
+            "stats": ov.get("stats", {}),
+            "lanes": {
+                k: [
+                    {
+                        "index": s.get("attention_index") if k == "needs_attention" else None,
+                        "uid": s["uid"],
+                        "provider": s["provider"],
+                        "title": s["title"],
+                        "status": s["status"],
+                        "watch_level": s.get("watch_level", "off"),
+                        "cwd": s["cwd"],
+                        "last_agent_message": (s.get("last_agent_message") or "")[:500],
+                        "choice_options": s.get("choice_options", []),
+                        "updated_at": s.get("updated_at"),
+                    }
+                    for s in items
+                ]
+                for k, items in ov.get("lanes", {}).items()
+            },
+            "server_time": ov.get("server_time"),
+        }
+        print(json.dumps(summary, ensure_ascii=False, indent=2))
+        return 0
+
+    st = ov.get("stats", {})
+    print(f"Helm 看板汇总 | 待拍板 {st.get('needs_attention', 0)} | 自动驾驶 {st.get('autopilot', 0)} | 待验收 {st.get('ready_or_done', 0)} | 运行中 {st.get('running', 0)}")
+    attn = ov.get("lanes", {}).get("needs_attention", [])
+    print("\n【1. 等你拍板】")
+    if not attn:
+        print("  （空，无需人工拍板）")
+    for s in attn:
+        idx = s.get("attention_index", "-")
+        msg = (s.get("last_agent_message") or "").strip().splitlines()
+        last_line = msg[-1][:100] if msg else ""
+        print(f"  [{idx}] {s['uid']}  ({s['status']}, 看护 {s.get('watch_level', 'off')})")
+        print(f"      标题: {s['title']} | 目录: {s['cwd']}")
+        if last_line:
+            print(f"      最新: {last_line}")
+    print("\n【2. 自动驾驶中】")
+    for s in ov.get("lanes", {}).get("autopilot", [])[:15]:
+        print(f"  - {s['uid']}  {s['title']}  ({s['status']}, 看护 {s.get('watch_level', 'off')})")
+    print("\n【3. 待验收与归档】")
+    for s in ov.get("lanes", {}).get("ready_or_done", [])[:15]:
+        print(f"  - {s['uid']}  {s['title']}  ({s['status']})")
+    print("\n快捷操作: ./helm reply <编号> \"选B\"  |  ./helm watch <uid> --level L2")
+    return 0
+
+
+def cmd_reply(args) -> int:
+    ov = fetch_overview(args)
+    ref, message = args.target, args.message
+    # Support compact mobile syntax: `helm reply 1选B` (single positional token)
+    if message is None:
+        import re
+        m = re.fullmatch(r"\s*(\d+)\s*(.+)", ref, re.S)
+        if m:
+            ref, message = m.group(1), m.group(2).strip()
+        else:
+            return _fail(f"缺少回复内容。用法: ./helm reply <index_or_uid> \"<message>\"")
+    uid, err = resolve_target(ov, ref)
+    if err:
+        return _fail(err)
+    ids = _split_csv(args.checklist)
+    res = http_request(args.url, "POST", "/api/send", {
+        "uid": uid, "message": message, "checklist_ids": ids, "dry_run": args.dry_run,
+    })
+    if args.json:
+        print(json.dumps(res, ensure_ascii=False, indent=2))
+    else:
+        if res.get("ok"):
+            tag = "[DRY-RUN 预览] " if (args.dry_run or res.get("dry_run")) else ""
+            print(f"{tag}已投递到 {uid}\n{res.get('detail', '')}")
+            return 0
+        elif res.get("read_only"):
+            print(f"该会话为只读模式（未自动发送），请复制以下指令手动粘贴：\n\n{res.get('message', message)}")
+            return 0
+        else:
+            return _fail(f"投递失败: {res.get('error') or res.get('detail')}")
+    return 0 if res.get("ok") or res.get("read_only") else 1
+
+
+def cmd_watch(args) -> int:
+    ov = fetch_overview(args)
+    uid, err = resolve_target(ov, args.uid)
+    if err:
+        return _fail(err)
+    payload = {"uid": uid, "level": args.level}
+    if args.auto_reply_text:
+        payload["auto_reply_text"] = args.auto_reply_text
+    res = http_request(args.url, "POST", "/api/watch", payload)
+    if args.json:
+        print(json.dumps(res, ensure_ascii=False, indent=2))
+    else:
+        if res.get("ok"):
+            print(f"已更新看护档位: {uid} -> {res['watch']['level']}")
+        else:
+            return _fail(res.get("error", "修改失败"))
+    return 0 if res.get("ok") else 1
+
+
+def cmd_dispatch(args) -> int:
+    ids = _split_csv(args.checklist)
+    payload = {
+        "provider": args.agent,
+        "cwd": os.path.abspath(os.path.expanduser(args.cwd)),
+        "subdir": args.subdir or None,
+        "target_session_id": args.thread or None,
+        "prompt": args.prompt or "",
+        "worktree": args.worktree,
+        "watch_level": args.watch or None,
+        "checklist_ids": ids,
+        "dry_run": args.dry_run,
+    }
+    res = http_request(args.url, "POST", "/api/spawn", payload)
+    if args.json or args.dry_run:
+        print(json.dumps(res, ensure_ascii=False, indent=2))
+    else:
+        if res.get("ok"):
+            print(f"派单成功 ({res.get('mode')}):\n{res.get('detail', '')}\n{res.get('note', '')}")
+        elif res.get("read_only"):
+            print(f"{res.get('detail')}\n\n复制以下 Prompt：\n\n{res.get('prompt', '')}")
+        else:
+            return _fail(res.get("error") or res.get("detail") or "派单失败")
+    return 0 if (res.get("ok") or res.get("read_only")) else 1
+
+
+def cmd_broadcast(args) -> int:
+    ov = fetch_overview(args)
+    uids: list[str] = []
+    raw_uids = _split_csv(args.uids)
+    for u in raw_uids:
+        if u in ("autopilot", "all-autopilot"):
+            uids.extend(s["uid"] for s in ov.get("lanes", {}).get("autopilot", []))
+        elif u in ("needs_attention", "attention"):
+            uids.extend(s["uid"] for s in ov.get("lanes", {}).get("needs_attention", []))
+        elif u == "all":
+            uids.extend(s["uid"] for s in ov.get("sessions", []))
+        else:
+            uid, err = resolve_target(ov, u)
+            if err:
+                return _fail(err)
+            uids.append(uid)
+    uids = list(dict.fromkeys(uids))
+    res = http_request(args.url, "POST", "/api/broadcast", {
+        "uids": uids,
+        "message": args.message or "",
+        "checklist_ids": _split_csv(args.checklist),
+        "dry_run": args.dry_run,
+    }, timeout=180)
+    if args.json:
+        print(json.dumps(res, ensure_ascii=False, indent=2))
+    else:
+        print(f"群发完成: 成功 {res.get('sent', 0)} / 总计 {res.get('total', len(uids))}" + ("（dry-run）" if args.dry_run else ""))
+        for r in res.get("results", []):
+            status = "OK" if r.get("ok") else ("只读跳过" if r.get("read_only") else "失败")
+            print(f"  [{status}] {r['uid']} - {str(r.get('detail', ''))[:120]}")
+    return 0 if res.get("ok") else 1
+
+
+def _split_csv(val) -> list[str]:
+    if not val:
+        return []
+    if isinstance(val, list):
+        out = []
+        for v in val:
+            out.extend(x.strip() for x in str(v).split(",") if x.strip())
+        return out
+    return [x.strip() for x in str(val).split(",") if x.strip()]
+
+
+def _fail(msg: str) -> int:
+    print(f"错误: {msg}", file=sys.stderr)
+    return 1
+
+
+def main(argv: list[str] | None = None) -> int:
+    ap = argparse.ArgumentParser(prog="helm", description="Helm 多 Agent 舰队命令行")
+    ap.add_argument("--url", default=DEFAULT_URL, help=f"Helm 服务地址（默认 {DEFAULT_URL}）")
+    sub = ap.add_subparsers(dest="command", required=True)
+
+    p_status = sub.add_parser("status", help="查看三泳道看板状态")
+    p_status.add_argument("--json", action="store_true", help="输出 JSON")
+    p_status.set_defaults(func=cmd_status)
+
+    p_reply = sub.add_parser("reply", help="按编号或 uid 快速回复")
+    p_reply.add_argument("target", help="【等你拍板】编号、完整 uid 或 session_id；也支持 `1选B` 连写")
+    p_reply.add_argument("message", nargs="?", default=None, help="回复内容，如 \"选B\"")
+    p_reply.add_argument("--checklist", default="", help="附加避坑预设 id，逗号分隔")
+    p_reply.add_argument("--dry-run", action="store_true", help="仅预览投递命令，不真实发送")
+    p_reply.add_argument("--json", action="store_true")
+    p_reply.set_defaults(func=cmd_reply)
+
+    p_watch = sub.add_parser("watch", help="切换会话看护档位")
+    p_watch.add_argument("uid", help="会话 uid、session_id 或编号")
+    p_watch.add_argument("--level", required=True, choices=["off", "L1", "L2", "L3"], help="看护档位")
+    p_watch.add_argument("--auto-reply-text", default=None, help="自定义 L2 自动回复文本")
+    p_watch.add_argument("--json", action="store_true")
+    p_watch.set_defaults(func=cmd_watch)
+
+    p_dispatch = sub.add_parser("dispatch", help="远程派单（新建或续发会话）")
+    p_dispatch.add_argument("--agent", default="codex", help="codex | myflicker | workbuddy | qoder ...")
+    p_dispatch.add_argument("--cwd", required=True, help="项目根目录（作为 -C / cwd）")
+    p_dispatch.add_argument("--subdir", default=None, help="限定子目录（如 one-stroke-rescue 或 games/*）")
+    p_dispatch.add_argument("--thread", default=None, help="指定已有会话 ID 续发（不传则新建会话）")
+    p_dispatch.add_argument("--worktree", action="store_true", help="启用 Git Worktree 隔离（Codex）")
+    p_dispatch.add_argument("--watch", default=None, choices=["L1", "L2", "L3"], help="新会话创建后绑定的看护档位")
+    p_dispatch.add_argument("--checklist", default="", help="避坑预设 id，逗号分隔")
+    p_dispatch.add_argument("--prompt", default="", help="派单指令文本")
+    p_dispatch.add_argument("--dry-run", action="store_true", help="仅拼装命令不执行")
+    p_dispatch.add_argument("--json", action="store_true")
+    p_dispatch.set_defaults(func=cmd_dispatch)
+
+    p_bc = sub.add_parser("broadcast", help="跨会话群发避坑规范/指令")
+    p_bc.add_argument("--uids", required=True, help="逗号分隔的 uid 列表，或 autopilot / needs_attention / all")
+    p_bc.add_argument("--checklist", default="", help="避坑预设 id，逗号分隔")
+    p_bc.add_argument("--message", default="", help="附加说明文字")
+    p_bc.add_argument("--dry-run", action="store_true")
+    p_bc.add_argument("--json", action="store_true")
+    p_bc.set_defaults(func=cmd_broadcast)
+
+    args = ap.parse_args(argv)
+    return int(args.func(args))
+
+
+if __name__ == "__main__":
+    sys.exit(main())

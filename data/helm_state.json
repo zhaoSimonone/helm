@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "watch": {
+    "codex:01a15215-5d41-7391-b7ce-d7279cab3457": {
+      "auto_reply_text": "确认，按你推荐的方案继续推进下一步。",
+      "level": "off",
+      "updated_at": 1798103048.6206899
+    }
+  },
+  "handled": {},
+  "auto_fail": {},
+  "auto_last_at": {},
+  "stall_retries": {},
+  "stall_track": {},
+  "verify_results": {},
+  "qa_done": {},
+  "followed_projects": [
+    "/Users/simon/Desktop/dev/code/games",
+    "/Users/simon/Desktop/dev/code/kuibu-notes",
+    "/Users/simon/Documents/Codex/2026-10-19/daily-creator-brief"
+  ],
+  "followed_sessions": [],
+  "follow_initialized": true
+}
