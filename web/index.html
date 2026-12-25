@@ -112,10 +112,6 @@ button { -webkit-tap-highlight-color: transparent; }
   from { opacity: 0; transform: translateY(4px); }
   to { opacity: 1; transform: none; }
 }
-@keyframes uplinkScan {
-  0% { transform: translateX(-100%); }
-  100% { transform: translateX(300%); }
-}
 @keyframes cautionPulse {
   0%, 100% { box-shadow: 0 0 0 0 rgba(180, 67, 47, 0.25); }
   50% { box-shadow: 0 0 0 4px rgba(180, 67, 47, 0); }
@@ -200,7 +196,7 @@ button { -webkit-tap-highlight-color: transparent; }
   border: 1px solid transparent; background: transparent; color: var(--text-2);
   display: inline-flex; align-items: center; justify-content: center;
   cursor: pointer; flex-shrink: 0;
-  transition: background-color 0.16s ease, color 0.16s ease, transform 0.12s ease;
+  transition: background-color 0.16s ease, color 0.16s ease, transform 160ms ease;
 }
 .icon-btn:hover { background: var(--subtle); color: var(--text); }
 .icon-btn:active { transform: scale(0.94); }
@@ -212,7 +208,7 @@ button { -webkit-tap-highlight-color: transparent; }
   background: var(--card); color: var(--text);
   font-size: 12.5px; font-weight: 550; line-height: 1;
   cursor: pointer; white-space: nowrap; text-decoration: none;
-  transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease, transform 0.12s ease, box-shadow 0.16s ease;
+  transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease, transform 160ms ease, box-shadow 0.16s ease;
 }
 .btn:hover { border-color: var(--border-strong); background: var(--panel); }
 .btn:active { transform: translateY(0.5px) scale(0.985); }
@@ -349,7 +345,7 @@ button { -webkit-tap-highlight-color: transparent; }
   border: 1px solid rgba(180, 67, 47, 0.28);
   background: var(--danger-soft); color: var(--danger);
   font-size: 11.5px; font-weight: 650; cursor: pointer; white-space: nowrap; flex-shrink: 0;
-  transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
+  transition: background-color 0.15s ease, border-color 0.15s ease, transform 160ms ease;
 }
 .cp-caution:hover { background: rgba(180, 67, 47, 0.16); border-color: var(--danger); }
 .cp-caution:active { transform: scale(0.98); }
@@ -364,7 +360,7 @@ button { -webkit-tap-highlight-color: transparent; }
   display: flex; width: 76px; height: 5px; border-radius: 99px; overflow: hidden;
   background: var(--subtle); gap: 1px;
 }
-.cp-bar i { display: block; height: 100%; transition: width 0.25s var(--ease); }
+.cp-bar i { display: block; height: 100%; transition: width 200ms var(--ease); }
 .cp-bar .b-attn { background: var(--danger); }
 .cp-bar .b-auto { background: var(--info); }
 .cp-bar .b-done { background: var(--ok); }
@@ -392,7 +388,7 @@ button { -webkit-tap-highlight-color: transparent; }
   padding: 2px 8px; border-radius: 6px;
   background: var(--danger-soft); color: var(--danger);
   font-size: 11px; font-weight: 650; flex-shrink: 0;
-  animation: fadeUp 0.14s ease;
+  animation: fadeUp 160ms ease;
 }
 .cp-keys {
   margin-left: auto; display: inline-flex; align-items: center; gap: 8px;
@@ -547,17 +543,6 @@ button { -webkit-tap-highlight-color: transparent; }
   border-top-right-radius: 2px; opacity: 0.75; pointer-events: none;
 }
 .session-card.is-locked.is-failed::after { border-color: var(--danger); }
-.session-card.is-transmitting::before {
-  content: ''; position: absolute; top: 0; left: 0; width: 42%; height: 2px;
-  background: linear-gradient(90deg, transparent, var(--accent), transparent);
-  animation: uplinkScan 1.1s linear infinite; z-index: 2;
-}
-.cr-card.is-running::before {
-  content: ''; position: absolute; top: 0; left: 0; width: 35%; height: 2px;
-  background: linear-gradient(90deg, transparent, var(--info), transparent);
-  opacity: 0.75;
-  animation: uplinkScan 2.8s ease-in-out infinite;
-}
 .dc-brief-label {
   display: flex; align-items: center; justify-content: space-between; gap: 6px;
   font-size: 10.5px; font-weight: 650; letter-spacing: 0.03em;
@@ -636,7 +621,7 @@ button { -webkit-tap-highlight-color: transparent; }
   border-radius: 7px; color: var(--text-3); opacity: 0.5;
   display: inline-flex; align-items: center; justify-content: center;
   cursor: pointer; flex-shrink: 0;
-  transition: opacity 0.15s ease, background-color 0.15s ease, color 0.15s ease, transform 0.12s ease;
+  transition: opacity 0.15s ease, background-color 0.15s ease, color 0.15s ease, transform 160ms ease;
 }
 .star-btn:hover { opacity: 1; background: var(--subtle); color: var(--accent); }
 .star-btn:active { transform: scale(0.9); }
@@ -704,7 +689,7 @@ button { -webkit-tap-highlight-color: transparent; }
   padding: 7px 10px 7px 8px;
   font-size: 12.5px; line-height: 1.45; color: var(--text);
   cursor: pointer;
-  transition: border-color 0.15s ease, background-color 0.15s ease, transform 0.1s ease, box-shadow 0.15s ease;
+  transition: border-color 0.15s ease, background-color 0.15s ease, transform 160ms ease, box-shadow 0.15s ease;
 }
 .dc-opt:hover { border-color: var(--accent); background: var(--accent-soft); }
 .dc-opt:active { transform: translateY(1px) scale(0.995); }
@@ -728,7 +713,7 @@ button { -webkit-tap-highlight-color: transparent; }
   padding: 8px 8px; border-radius: 10px;
   border: 1px solid var(--border); background: var(--card); color: var(--text);
   font-size: 12.5px; font-weight: 600; cursor: pointer; white-space: nowrap;
-  transition: border-color 0.15s ease, background-color 0.15s ease, transform 0.1s ease, box-shadow 0.15s ease;
+  transition: border-color 0.15s ease, background-color 0.15s ease, transform 160ms ease, box-shadow 0.15s ease;
 }
 .dc-cap .dc-key { margin-top: 0; }
 .dc-cap:hover { border-color: var(--accent); background: var(--accent-soft); }
@@ -750,7 +735,7 @@ button { -webkit-tap-highlight-color: transparent; }
   border: 1px solid var(--accent); background: var(--accent); color: var(--on-accent);
   font-size: 12.5px; font-weight: 600; cursor: pointer; white-space: nowrap;
   box-shadow: 0 1px 2px rgba(45, 37, 30, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.1);
-  transition: background-color 0.16s ease, border-color 0.16s ease, transform 0.12s ease, box-shadow 0.16s ease;
+  transition: background-color 0.16s ease, border-color 0.16s ease, transform 160ms ease, box-shadow 0.16s ease;
 }
 .dc-cta:hover { background: var(--accent-hover); border-color: var(--accent-hover); box-shadow: 0 3px 8px -2px rgba(45, 37, 30, 0.3); }
 .dc-cta:active { transform: translateY(1px) scale(0.99); }
@@ -762,7 +747,7 @@ button { -webkit-tap-highlight-color: transparent; }
   height: 32px; padding: 0 12px; border-radius: 9px;
   border: 1px solid var(--border); background: transparent; color: var(--text-2);
   font-size: 12.5px; font-weight: 550; cursor: pointer; white-space: nowrap; margin-left: auto;
-  transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease, transform 0.12s ease;
+  transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease, transform 160ms ease;
 }
 .dc-ghost:hover { border-color: var(--border-strong); background: var(--subtle); color: var(--text); }
 .dc-ghost:active { transform: translateY(1px) scale(0.99); }
@@ -864,9 +849,9 @@ button { -webkit-tap-highlight-color: transparent; }
   border-left: 1px solid var(--border);
   box-shadow: -24px 0 60px -30px rgba(30, 22, 16, 0.4);
   transform: translateX(102%); visibility: hidden;
-  transition: transform 0.24s var(--ease), visibility 0s linear 0.24s;
+  transition: transform 200ms var(--ease), visibility 0s linear 200ms;
 }
-.drawer.open { transform: none; visibility: visible; transition: transform 0.24s var(--ease), visibility 0s; }
+.drawer.open { transform: none; visibility: visible; transition: transform 200ms var(--ease), visibility 0s; }
 [data-theme="dark"] .drawer { box-shadow: -24px 0 60px -30px rgba(0, 0, 0, 0.8); }
 .drawer-head { padding: 18px 20px 13px; border-bottom: 1px solid var(--border); flex-shrink: 0; }
 .drawer-head-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
@@ -1027,7 +1012,7 @@ button { -webkit-tap-highlight-color: transparent; }
   text-align: left; padding: 9px 11px;
   border: 1px solid var(--border); border-radius: 11px;
   background: var(--card); color: var(--text); cursor: pointer;
-  transition: border-color 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease, transform 0.12s ease;
+  transition: border-color 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease, transform 160ms ease;
 }
 .agent-opt:hover { border-color: var(--border-strong); background: var(--panel); }
 .agent-opt:active { transform: scale(0.985); }
@@ -1127,7 +1112,7 @@ button { -webkit-tap-highlight-color: transparent; }
   display: flex; align-items: center; gap: 10px;
   padding: 8px 10px; border-radius: 10px; cursor: pointer;
   color: var(--text); font-size: 13px;
-  transition: background-color 0.12s ease;
+  transition: background-color 160ms ease;
 }
 .cmd-item:hover, .cmd-item.active { background: var(--accent-soft); }
 .cmd-item-main { flex: 1; min-width: 0; display: flex; align-items: center; gap: 8px; }
@@ -1225,7 +1210,7 @@ button { -webkit-tap-highlight-color: transparent; }
     position: fixed; left: 0; top: 0; bottom: 0; z-index: 66;
     width: 284px; max-width: 86vw;
     transform: translateX(-104%);
-    transition: transform 0.24s var(--ease);
+    transition: transform 200ms var(--ease);
     box-shadow: 24px 0 60px -30px rgba(30, 22, 16, 0.45);
   }
   .sidebar.open { transform: none; }
@@ -1437,7 +1422,6 @@ button { -webkit-tap-highlight-color: transparent; }
   transition: transform 180ms var(--ease), border-color 180ms ease, box-shadow 180ms ease, background-color 180ms ease;
 }
 .session-card.is-locked, .session-card.is-locked.is-failed { box-shadow: var(--shadow-card-hover); }
-.session-card.is-transmitting::before, .cr-card.is-running::before { display: none; }
 .sc-head { gap: 6px; min-height: 24px; }
 .pav {
   width: 24px; height: 24px; border-radius: 8px;
@@ -1963,7 +1947,7 @@ button { -webkit-tap-highlight-color: transparent; }
   height: 31px; padding: 0 12px; border: 1px solid var(--dk-line-strong); border-radius: 8px;
   background: transparent; color: var(--dk-text-2); font-family: inherit; font-size: 11.5px; font-weight: 600;
   white-space: nowrap; cursor: pointer;
-  transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease, transform 120ms var(--ease);
+  transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease, transform 160ms var(--ease);
 }
 .command-deck .deck-action:hover:not(:disabled) { border-color: var(--dk-accent); background: rgba(255, 255, 255, 0.05); color: var(--dk-text); }
 .command-deck .deck-action:active:not(:disabled) { transform: translateY(1px); }
@@ -2172,7 +2156,7 @@ button { -webkit-tap-highlight-color: transparent; }
   display: inline-flex; align-items: center; gap: 5px; max-width: 150px; overflow: hidden;
   height: 31px; padding: 0 9px 0 7px; border: 1px solid var(--border); border-radius: 6px;
   background: var(--card); color: var(--text-2); font-family: inherit; font-size: 11.5px; white-space: nowrap; cursor: pointer;
-  transition: border-color 160ms ease, background-color 160ms ease, color 160ms ease, transform 120ms var(--ease);
+  transition: border-color 160ms ease, background-color 160ms ease, color 160ms ease, transform 160ms var(--ease);
 }
 .cmd-choice:hover { border-color: var(--accent); background: var(--accent-soft); color: var(--text); }
 .cmd-choice:active { transform: translateY(1px); }
@@ -2186,7 +2170,7 @@ button { -webkit-tap-highlight-color: transparent; }
   height: 32px; padding: 0 13px; border: 1px solid var(--border-strong); border-radius: 6px;
   background: var(--card); color: var(--text-2); font-family: inherit; font-size: 12px; font-weight: 600;
   white-space: nowrap; cursor: pointer;
-  transition: border-color 160ms ease, background-color 160ms ease, color 160ms ease, transform 120ms var(--ease);
+  transition: border-color 160ms ease, background-color 160ms ease, color 160ms ease, transform 160ms var(--ease);
 }
 .cmd-btn:hover:not(:disabled) { border-color: var(--accent); background: var(--accent-soft); color: var(--text); }
 .cmd-btn:active:not(:disabled) { transform: translateY(1px); }
@@ -3036,7 +3020,7 @@ button.plot-key:hover { color: var(--text); }
   --o: 1; --dim: 1;
   width: 16px; height: 16px; padding: 0; border: 0; border-radius: 0;
   background: var(--text-3); opacity: calc(var(--o) * var(--dim));
-  cursor: pointer; transition: transform 140ms ease, opacity 140ms ease;
+  cursor: pointer; transition: transform 160ms ease, opacity 160ms ease;
 }
 .plot-unit:hover { transform: scale(1.3); opacity: 1; }
 .plot-unit.is-idle { --o: 0.34; }
@@ -3202,7 +3186,7 @@ button.plot-key:hover { color: var(--text); }
 .focus-right .cmd-btn {
   height: 32px; padding: 0 12px; background: transparent; color: var(--text-2);
   font-size: 12px; font-weight: 600; white-space: nowrap; cursor: pointer;
-  transition: color 160ms ease, transform 120ms var(--ease);
+  transition: color 160ms ease, transform 160ms var(--ease);
 }
 .focus-right .cmd-btn:hover:not(:disabled) { --key-line: var(--accent); --key-fill: var(--accent-soft); background: transparent; color: var(--text); }
 .focus-right .cmd-btn:active:not(:disabled) { transform: translateY(1px); }
@@ -3218,7 +3202,7 @@ button.plot-key:hover { color: var(--text); }
 .focus-right .cmd-choice {
   max-width: none; height: 32px; padding: 0 10px 0 8px; justify-content: flex-start;
   background: transparent; color: var(--text-2); font-size: 11.5px; white-space: nowrap; cursor: pointer;
-  transition: color 160ms ease, transform 120ms var(--ease);
+  transition: color 160ms ease, transform 160ms var(--ease);
 }
 .focus-right .cmd-choice:hover { --key-line: var(--accent); --key-fill: var(--accent-soft); background: transparent; color: var(--text); }
 .focus-right .cmd-choice:active { transform: translateY(1px); }
@@ -3273,7 +3257,7 @@ button.plot-key:hover { color: var(--text); }
   background: var(--text-3); opacity: calc(var(--o) * var(--dim));
   transform: rotate(var(--a, 0deg)) translateY(calc(-1 * var(--r, 0px)));
   cursor: pointer;
-  transition: opacity 140ms ease, transform 140ms ease;
+  transition: opacity 160ms ease, transform 160ms ease;
 }
 .plot-unit:hover {
   opacity: 1; z-index: 3;
@@ -3344,6 +3328,706 @@ button.plot-key:hover { color: var(--text); }
   .focus-right .cmd-actions-row .cmd-btn { padding: 0 10px; }
 }
 
+/* ================= Cockpit v17 · 舰队指挥屏 =================
+   中央图始终展示全舰队，两翼和下层队列反映当前范围。 */
+.topbar { height: 56px; padding: 0 17px; gap: 12px; }
+.workspace { height: calc(100vh - 56px); }
+.brand-icon { background: none; color: var(--tb-accent); }
+#brand-title { font-size: 19px; letter-spacing: .015em; }
+.brand-tag { color: var(--tb-text-2); }
+.stat-pill strong { font: 600 14px var(--mono); }
+.stat-pill .s-dot { border-radius: 0; transform: rotate(45deg); }
+.agent-tabs, [data-theme="dark"] .agent-tabs {
+  gap: 0; padding: 0; background: none; border: 0; border-radius: 0;
+}
+.topbar .agent-tab {
+  padding: 8px 10px; border: 0; border-radius: 0; background: none;
+  color: var(--tb-text-2); box-shadow: inset 0 -1px var(--tb-line);
+}
+.topbar .agent-tab:hover { background: var(--tb-chip); }
+.topbar .agent-tab.active {
+  color: var(--tb-text); background: var(--tb-chip); box-shadow: inset 0 -2px var(--tb-accent);
+}
+.topbar .btn-primary { border-radius: 0; clip-path: polygon(7px 0,100% 0,100% calc(100% - 7px),calc(100% - 7px) 100%,0 100%,0 7px); }
+.sidebar { width: 210px; padding: 13px 11px; }
+.sidebar .view-switch { background: transparent; border: 1px solid var(--sb-line); padding: 0; }
+.sidebar :is(.view-switch, .view-switch button, .search-input, .btn-follow-add, .project-item) { border-radius: 2px; }
+.sidebar .view-switch button { height: 32px; }
+.sidebar .view-switch button.active { background: rgba(200,154,114,.16); color: #f2ebe2; box-shadow: inset 0 -2px #c89a72; }
+.sidebar .p-count { font: 11px var(--mono); }
+.sidebar .project-item.active { background: rgba(200,154,114,.11); }
+.sidebar .btn-follow-add { border-style: solid; }
+[data-theme="dark"] :is(.sidebar, .board-wrap, .topbar) { background: var(--bg); }
+[data-theme="dark"] .cockpit { --ck-screen: var(--panel); --ck-bezel: var(--bg); }
+[data-theme="dark"] .cmd-focus { background: none; --ck-field: #1b1613; --text: #f2ebe2; }
+.cockpit { border-bottom: 0; }
+.cockpit-main { min-height: 0; padding: 12px 14px 0; }
+.cmd-focus {
+  --signal: var(--accent);
+  --dial: clamp(310px, min(30vw, 44vh), 480px);
+  --plot-w: calc(var(--dial) + clamp(48px, 7vw, 128px));
+  --ck-frame: rgba(203,187,166,.46);
+  --ck-field: #29221d;
+  --text-3: #b5a593;
+  --board-line: rgba(226,216,202,.22);
+  padding: 31px 20px 14px; column-gap: clamp(12px, 1.4vw, 26px);
+  grid-template-columns: minmax(0,1fr) var(--plot-w) minmax(0,1fr);
+  grid-template-rows: auto;
+  align-items: stretch;
+}
+.cockpit.is-waiting .cmd-focus { --signal: var(--warn); }
+.cockpit.is-failed .cmd-focus { --signal: var(--danger); }
+.cmd-focus::before, .cmd-focus::after {
+  clip-path: polygon(20px 0, 32% 0, calc(32% + 6px) 6px, calc(68% - 6px) 6px, 68% 0, calc(100% - 20px) 0,
+    100% 20px, 100% calc(100% - 20px), calc(100% - 20px) 100%, 20px 100%, 0 calc(100% - 20px), 0 20px);
+}
+.cmd-focus::after {
+  background: radial-gradient(ellipse 55% 115% at center, var(--ck-field) 35%, transparent 87%), var(--ck-screen);
+}
+.focus-tab {
+  top: 5px; height: 22px; max-width: 34%; padding: 0 18px;
+  border: 0; clip-path: polygon(0 0,100% 0,calc(100% - 11px) 100%,11px 100%);
+  isolation: isolate; background: var(--ck-frame); font-size: 10.5px; letter-spacing: .065em;
+}
+.focus-tab::before {
+  content: ''; position: absolute; inset: 0 1px 1px; z-index: -1; clip-path: inherit; background: var(--ck-bezel);
+}
+.focus-tab b { color: var(--text); font-size: 11px; letter-spacing: .16em; }
+#plot-scope { font-variant-numeric: tabular-nums; }
+.focus-left, .focus-right { min-height: 0; align-self: stretch; }
+.focus-left { gap: 0; }
+.focus-right { --line-h: 24px; gap: 12px; justify-content: space-between; }
+.focus-right:has(.cmd-choice:nth-child(3)) { --line-h: 22px; }
+.cmd-focus-top, .cmd-actions-label, .deck-log-label, .focus-right .plot-next-label, .fleet-grid-head {
+  display: flex; align-items: center; min-height: 20px; gap: 9px; padding: 0;
+  font-weight: 600; font-size: 11px; color: var(--text-2); letter-spacing: .1em;
+}
+.cmd-focus-top::after, .cmd-actions-label::after, .deck-log-label::after, .plot-next-label::after {
+  content: ''; height: 1px; flex: 1; background: var(--board-line);
+}
+.cmd-focus-tag { font-size: 11px; color: var(--text-2); gap: 8px; }
+.cmd-lamp { width: 6px; height: 9px; border-radius: 0; background: var(--accent); transform: skew(-18deg); }
+.cmd-focus-hint { order: 2; letter-spacing: .035em; font-size: 11px; }
+.focus-left .cmd-title { font-size: clamp(18px, 1.63vw, 27px); line-height: 1.28; margin-top: 10px; letter-spacing: -.012em; overflow-wrap: anywhere; text-wrap: balance; }
+.cmd-title span { min-width: 0; }
+.cmd-meta { font-size: 11.5px; margin-top: 5px; }
+.focus-left .cmd-brief, .cockpit.is-failed .focus-left .cmd-brief {
+  align-self: flex-start; max-width: 100%; flex: none; margin-top: 13px;
+  background: none; border: 0; border-left: 2px solid var(--signal); padding: 1px 0 1px 11px;
+}
+.cmd-brief-row { display: block; }
+.focus-left .cmd-readouts:has(.cmd-readout:nth-child(5)) { grid-template-columns: repeat(3,minmax(0,1fr)); }
+.cmd-brief-label { display: block; margin-bottom: 3px; color: var(--signal); font-size: 11px; }
+.focus-left .cmd-brief-text { font-size: 13px; line-height: 1.53; color: var(--text-2); -webkit-line-clamp: 3; }
+.focus-left .cmd-readouts { margin-top: 9px; column-gap: 14px; }
+.focus-left .cmd-readout { border: none; padding: 2px 0; font-size: 11px; }
+.focus-left .cmd-readout strong { min-width: 0; }
+.cockpit:not(.has-command) .cmd-brief { display: none; }
+.cockpit:not(.has-command) .cmd-title { margin-top: 18px; font-size: clamp(22px,2.05vw,34px); font-weight: 620; }
+.cmd-title strong { color: var(--warn); font: 500 1.6em/1.15 var(--mono); letter-spacing: -.04em; }
+.cockpit:not(.has-command) .cmd-meta { white-space: normal; line-height: 1.6; }
+.cockpit:not(.has-command) .cmd-readouts { display: flex; gap: 7%; margin: 22px 0 9px; }
+.summary-count { --tone: var(--warn); flex: 1; display: flex; flex-direction: column; gap: 4px; font-size: 11px; color: var(--text-2); }
+
+.summary-count strong { font: 500 26px/1.1 var(--mono); color: var(--tone); }
+.summary-count[data-summary="failed"] { --tone: var(--danger); }
+.summary-count[data-summary="completed"] { --tone: var(--ok); }
+.summary-count[data-summary="running"] { --tone: var(--info); }
+.summary-count[data-summary="idle"] { --tone: var(--text-3); }
+.summary-count i {
+  display: block; height: 4px; width: 100%; margin-top: 7px;
+  background: linear-gradient(to right,var(--tone) var(--share),var(--border) var(--share));
+}
+/* 编队条长度相对最大编队，各段为真实泳道数量。 */
+.fleet-grid { padding-top: 13px; }
+.fleet-grid-head, .fleet-grid-row {
+  display: grid; grid-template-columns: minmax(0,1fr) 12% 15% 11% 12%;
+  align-items: center; column-gap: 4px; line-height: 1.3;
+}
+.fleet-grid-head { font-size: 10.5px; letter-spacing: .035em; padding: 0 2px 6px; }
+.fleet-grid-head span:first-child { font-size: 11px; letter-spacing: .12em; }
+.fleet-grid-row { padding: 5px 2px; font-size: 12px; }
+.fleet-grid-row .fg-name { display: flex; gap: 10px; align-items: center; }
+.fleet-grid-row .fg-num { font-size: 12px; }
+.fleet-grid-row.is-total { border-color: var(--board-line); color: var(--text); padding-bottom: 2px; }
+.fg-meter { height: 6px; flex: 1; max-width: 46%; display: flex; margin-left: auto; background: var(--subtle); }
+.fg-meter i { background: var(--warn); }
+.fg-meter i:nth-child(2) { background: var(--info); }
+.fg-meter i:nth-child(3) { background: var(--ok); opacity: .62; }
+.fleet-grid-row.is-linked, .focus-right .plot-next-item.is-linked { background: var(--accent-soft); color: var(--text); }
+
+/* 旗舰和各泳道的舰形标记。四角读数与图共用全舰队口径。 */
+.focus-plot {
+  --ship: polygon(50% 0, 100% 96%, 50% 72%, 0 96%);
+  position: relative; isolation: isolate; align-self: center; gap: 0; margin: 0;
+  width: 100%; height: calc(var(--dial) + 24px);
+}
+.focus-plot::before {
+  content: ''; position: absolute; inset: 0 0 24px; z-index: -1;
+  background-image: linear-gradient(var(--border) 1px,transparent 1px),linear-gradient(90deg,var(--border) 1px,transparent 1px);
+  background-size: 26px 26px; background-position: center;
+  opacity: .32; mask-image: radial-gradient(ellipse,black 24%,transparent 76%);
+}
+.plot-dial {
+  background: radial-gradient(closest-side,var(--ck-field) 34%, transparent 100%);
+  border-radius: 50%; box-shadow: none;
+}
+.plot-guides { color: var(--text-2); }
+.plot-units .plot-unit {
+  --unit-color: var(--text-3); --dim: 1; --o: 1;
+  background: transparent; box-shadow: none; border: 0;
+  transition: transform 170ms var(--ease), opacity 170ms ease;
+}
+.plot-units .plot-unit::before {
+  content: ''; position: absolute; inset: 0; background: var(--unit-color); clip-path: var(--ship);
+}
+.plot-units .is-attn { --unit-color: var(--warn); }
+.plot-units .is-failed { --unit-color: var(--danger); }
+.plot-units .is-failed::before { clip-path: polygon(50% 0,100% 55%,100% 100%,50% 56%,0 100%,0 55%); }
+.plot-units :is(.is-auto,.is-running) { --unit-color: var(--info); }
+.plot-units :is(.is-auto,.is-running)::before { clip-path: polygon(50% 0,100% 50%,50% 100%,0 50%,50% 0,50% 25%,25% 50%,50% 75%,75% 50%,50% 25%); }
+.plot-units .is-done { --unit-color: var(--ok); --o: .78; }
+.plot-units .is-done::before { inset: 8% 0; clip-path: polygon(50% 0, 100% 80%,50% 64%,0 80%); }
+.plot-units .is-idle { --o: .58; }
+.plot-units .is-idle::before { inset: 15% 33%; clip-path: none; }
+.plot-units .is-out { --dim: .35; }
+.plot-units .is-current::after, .plot-units.previewing.single .is-linked::after {
+  content: ''; position: absolute; inset: -3px; border: 1.5px solid var(--text);
+}
+.plot-units .is-current::after {
+  border: 2px solid var(--text);
+  clip-path: polygon(0 0, 34% 0, 34% 12%, 66% 12%, 66% 0, 100% 0, 100% 34%, 88% 34%,
+    88% 66%, 100% 66%, 100% 100%, 66% 100%, 66% 88%, 34% 88%, 34% 100%, 0 100%, 0 66%, 12% 66%, 12% 34%, 0 34%);
+}
+.plot-units .plot-unit:focus-visible { outline-offset: 0; outline: 1px solid var(--accent); }
+.plot-units.previewing .plot-unit:not(.is-linked,.is-current) { --dim: .24; }
+.plot-units.previewing .is-linked { --dim: 1; --o: 1; z-index: 3; }
+.plot-units .plot-unit:is(:focus-visible,:hover), .plot-units.previewing.single .is-linked {
+  opacity: 1; z-index: 4;
+  transform: rotate(var(--a)) translateY(calc(-1 * var(--r))) scale(1.35);
+}
+.plot-needle i { background: var(--signal); width: 1.5px; }
+.plot-core {
+  background: var(--ck-field); color: var(--signal); box-shadow: none; gap: 0;
+  pointer-events: none;
+}
+.flagship { width: 60%; height: 60%; margin-top: -3%; }
+.plot-core-index, .cockpit .plot-core .plot-core-index {
+  margin-top: 1%; font-size: calc(var(--core) * .163); font-weight: 600; color: var(--text);
+}
+.plot-core-state, .cockpit .plot-core .plot-core-state { font-size: 10px; color: var(--signal); line-height: 1.45; }
+.focus-plot .plot-legend { display: contents; }
+.focus-plot .plot-key {
+  --tone: var(--warn); position: absolute; top: 3px; left: 2px; color: var(--text-2);
+  display: grid; justify-items: start; gap: 4px;
+  font-size: 11px; line-height: 1.25; letter-spacing: .07em; text-align: left;
+}
+.plot-key.is-auto { --tone: var(--info); }
+.plot-key.is-ready { --tone: var(--ok); }
+.plot-key.is-idle { --tone: var(--text-3); }
+.focus-plot :is(.plot-key.is-auto,.plot-key.is-idle) { left: auto; right: 2px; justify-items: end; }
+.focus-plot :is(.plot-key.is-ready,.plot-key.is-idle) { top: auto; bottom: 27px; }
+.plot-key span { display: flex; gap: 5px; align-items: center; }
+.plot-key span::before { content: ''; width: 9px; height: 9px; background: var(--tone); clip-path: var(--ship); }
+.plot-key.is-auto span::before { transform: rotate(45deg) scale(.78); clip-path: none; }
+.plot-key.is-idle span::before { clip-path: none; width: 3px; margin-inline: 3px; }
+.focus-plot .plot-key strong { color: var(--tone); font: 500 clamp(19px,1.9vw,30px)/1 var(--mono); letter-spacing: -.04em; }
+.focus-plot .plot-key:hover { color: var(--text); }
+.focus-plot .plot-key::after {
+  content: ''; width: calc(var(--plot-w)*.125); height: 11px; margin-top: 2px;
+  background: var(--tone); opacity: .57; transform-origin: center;
+  clip-path: polygon(0 0,calc(100% - 11px) 0,100% 100%,calc(100% - 1.5px) 100%,calc(100% - 11.5px) 1px,0 1px);
+}
+.plot-key.is-auto::after { transform: scaleX(-1); }
+.focus-plot .plot-key.is-ready::after, .focus-plot .plot-key.is-idle::after { order: -1; transform: scaleY(-1); margin: 0 0 2px; }
+.focus-plot .plot-key.is-idle::after { transform: rotate(180deg); }
+.plot-caption {
+  width: 100%; height: 24px; padding-top: 7px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis;
+  font-size: 11px; color: var(--text-3); text-align: center; font-variant-numeric: tabular-nums; letter-spacing: .04em;
+}
+.focus-plot:has(.previewing) .plot-caption { color: var(--text); letter-spacing: 0; }
+
+/* 右舷操作、待办、审计。演练和时间不随正文截断。 */
+.cmd-actions-label::before, .deck-log-label::before, .plot-next-label::before {
+  content: ''; width: 4px; height: 10px; background: var(--accent); transform: skew(-18deg);
+}
+.cockpit.has-command :is(#deck-navigate, #deck-standby-actions),
+.cockpit:not(.has-command) :is(#deck-primary-action,#deck-primary-action + .cmd-actions-row) { display: none; }
+.focus-right .cmd-actions { padding: 0; gap: 7px; }
+.focus-right .cmd-choices { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 6px; }
+.focus-right .cmd-choices:empty { display: none; }
+.focus-right .cmd-choice { height: 30px; min-width: 0; }
+.focus-right .cmd-choice kbd { flex: none; }
+.cmd-focus .focus-right .ck-key:not(.cmd-btn-primary) { --key-fill: var(--ck-screen); }
+.cmd-focus .focus-right .ck-key:hover, .cmd-focus .focus-right .ck-key:focus-visible {
+  --key-fill: color-mix(in srgb, var(--ck-screen) 80%, var(--accent)); --key-line: var(--accent); color: var(--text);
+}
+.cmd-focus .focus-right .cmd-btn-primary {
+  --key-line: var(--signal); --key-fill: color-mix(in srgb,var(--signal) 17%,var(--ck-screen));
+  color: var(--signal); font-size: 14px; letter-spacing: .06em; height: 40px;
+}
+.focus-right .cmd-btn-primary::after { box-shadow: inset 4px 0 var(--signal); }
+.cmd-focus .focus-right .cmd-btn-primary:is(:hover,:focus-visible) { --key-fill: var(--signal); --key-line: var(--signal); color: var(--on-accent); }
+.focus-right .plot-next, .deck-log { margin: 0; padding: 0; border: 0; min-height: 0; }
+.focus-right .plot-next { flex-shrink: 0; }
+.focus-right .plot-next-label, .deck-log-label { margin-bottom: 5px; }
+.focus-right .plot-next-label strong { order: 2; font: 500 11px var(--mono); letter-spacing: 0; }
+.focus-right .plot-next-item, .deck-log-item {
+  align-items: center; gap: 8px; padding: 6px 1px; line-height: 1.3; border-top: 0; border-bottom: 1px solid var(--border);
+}
+.has-command :is(.focus-right .plot-next-item, .deck-log-item) { height: var(--line-h); padding-block: 0; }
+.has-command .log-list { max-height: calc(4 * var(--line-h)); }
+.has-command .focus-right:has(.cmd-choice:nth-child(3)) .log-list { max-height: calc(3 * var(--line-h)); }
+.focus-right .plot-next-item { grid-template-columns: 34px minmax(0,1fr) auto; }
+.focus-right .plot-next-idx { color: var(--warn); }
+.plot-next-item.is-failed .plot-next-idx { color: var(--danger); }
+.plot-next-item:is(.is-auto,.is-running) .plot-next-idx { color: var(--info); }
+.plot-next-item:is(.is-done,.is-idle) .plot-next-idx { color: var(--ok); }
+.deck-log { display: flex; flex-direction: column; }
+.log-list { overflow-y: auto; scrollbar-width: thin; scrollbar-color: var(--border-strong) transparent; }
+.deck-log-item { display: flex; font-size: 11.5px; }
+.cockpit:not(.has-command) .focus-right :is(.plot-next-item,.deck-log-item) { padding-block: 5px; }
+.deck-log-text { flex: 1; }
+.deck-log-kind, .deck-log-time, .log-dry { font-size: 10.5px; }
+.log-dry { color: var(--accent); flex: none; }
+.activity-chart {
+  display: flex; gap: 3px; height: 66px; border-block: 1px solid var(--border);
+  background: linear-gradient(transparent calc(50% - .5px), var(--border) 50%, transparent calc(50% + .5px));
+}
+.activity-chart span { flex: 1; display: flex; align-items: end; }
+.activity-chart span:hover { background: var(--subtle); }
+.activity-chart i { width: 100%; background: var(--accent); }
+.activity-axis { display: flex; justify-content: space-between; margin-top: 4px; color: var(--text-3); font-size: 10px; }
+
+/* 队列与系统读数共用一条标题栏。 */
+.filter-bar { min-height: 46px; padding: 5px 21px; gap: 14px; }
+.board-heading h1 { font-size: 14px; letter-spacing: .04em; }
+#filter-desc { min-width: 0; max-width: 40vw; color: var(--text-2); }
+.filter-bar .sys-conn.online { color: var(--ok); }
+.filter-bar .sys-conn.online i { box-shadow: 0 0 0 3px var(--ok-soft); }
+.filter-bar .sys-item strong { color: var(--text); }
+.lane-rail .fleet-more { color: var(--text-2); line-height: 1; }
+.board .lane-cards .dc-brief-text { -webkit-line-clamp: 3; }
+.filter-bar .sys-bus { padding: 0; min-height: 0; height: auto; background: none; border: 0; gap: 15px; }
+.sys-item strong { font-size: 12px; }
+#btn-filter-follow { border-left: 1px solid var(--border-strong); padding-left: 14px; border-radius: 0; }
+.board { padding: 0 14px 12px; grid-template-columns: 1.1fr 1fr 1fr; gap: 12px; }
+.board .lane-column, .board .lane-column + .lane-column { padding: 0; border: 0; min-width: 0; }
+.lane-attn { --lane-color: var(--warn); }
+.lane-auto { --lane-color: var(--info); }
+.lane-ready { --lane-color: var(--ok); }
+.lane-header {
+  flex-direction: row; align-items: center; margin: 0; gap: 12px; padding: 8px 10px;
+  background: linear-gradient(90deg, color-mix(in srgb,var(--lane-color) 10%,transparent),transparent);
+  border-block: 1px solid var(--border); box-shadow: inset 0 2px var(--lane-color);
+  clip-path: polygon(0 0,calc(100% - 10px) 0,100% 10px,100% 100%,0 100%);
+}
+.lane-head-row { display: contents; }
+.lane-title, .lane-attn .lane-title { font-size: 13px; }
+.lane-dot, .lane-sub { display: none; }
+.lane-head-sub { flex: 1; min-width: 0; }
+.lane-header .lane-count { order: 3; font-size: 20px; color: var(--lane-color); }
+.lane-rail { min-width: 0; max-width: 100%; gap: 2px; height: 11px; padding: 0; border: 0; align-items: center; }
+.lane-rail i { min-width: 1px; width: 3px; flex-basis: 3px; height: 8px; border-radius: 0; }
+.lane-attn .lane-rail i { background: var(--lane-color); }
+.board .lane-cards { padding: 0 0 10px; gap: 0; scrollbar-width: thin; }
+.board .session-card:is(.dc-card,.cr-card,.dv-card) { padding: 10px; }
+.board .session-card.is-linked { background: var(--accent-soft); box-shadow: inset 2px 0 var(--lane-color); }
+.board .sc-head { min-height: 20px; }
+.board .sc-title { margin: 6px 0 3px; font-size: 14px; }
+.sc-cmd-tag { color: var(--warn); padding: 0; border: 0; font-size: 10px; }
+.board .pav { border-radius: 2px; width: 21px; height: 21px; }
+.board :is(.dc-brief,.cr-live) { margin-top: 9px; }
+.board :is(.dc-brief-text,.cr-live-text) { font-size: 12.5px; line-height: 1.57; }
+.board :is(.dc-brief-label,.cr-live-label) { margin-bottom: 2px; }
+.board :is(.dc-keys,.dc-options,.sc-foot,.cr-foot) { margin-top: 8px; }
+.board .dc-keys { padding: 0; background: none; }
+.board .dc-cap { min-height: 30px; border-radius: 2px; border: 1px solid var(--border); }
+.board .dc-cta {
+  height: 31px; border-radius: 2px; background: var(--accent-soft); color: var(--accent);
+  border: 1px solid var(--border-strong);
+}
+.board .dc-cta.is-danger { background: var(--danger-soft); color: var(--danger); }
+.board .dc-cta:hover { border-color: currentColor; box-shadow: none; }
+.board .sc-foot { padding-top: 5px; border: 0; }
+.project-jump {
+  display: flex; flex: none; align-items: center; gap: 10px; padding: 11px 9px; text-align: left;
+  border: 0; border-bottom: 1px solid var(--border); background: none;
+  color: var(--text-2); cursor: pointer; font-size: 12px; transition: background-color 160ms ease;
+}
+.project-jump span { flex: 1; color: var(--text); overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.project-jump time { font-size: 10.5px; color: var(--text-3); }
+.project-jump strong { color: var(--lane-color); font: 500 13px var(--mono); min-width: 2ch; text-align: right; }
+.project-jump svg { color: var(--text-3); }
+.project-jump:hover { background: var(--subtle); }
+.board .empty-state { border: 0; padding: 20px 8px; }
+@media (min-width: 901px) and (max-height: 690px) {
+  .board-wrap { overflow-y: auto; }
+  .board { min-height: 260px; }
+}
+@media (max-width: 1280px), (max-height: 820px) {
+  .cmd-focus {
+    --dial: clamp(268px, min(30vw,42vh), 350px); --plot-w: calc(var(--dial) + 44px);
+    padding: 28px 14px 12px; column-gap: 13px;
+  }
+  .cockpit-main { padding: 10px 10px 0; }
+  .focus-right, .focus-right:has(.cmd-choice:nth-child(3)) { --line-h: 21px; gap: 10px; }
+  .has-command .log-list { max-height: calc(3 * var(--line-h)); }
+  .has-command .focus-right:has(.cmd-choice:nth-child(3)) .log-list { max-height: calc(2 * var(--line-h)); }
+  .focus-left .cmd-title { margin-top: 7px; font-size: 18px; }
+  .focus-left .cmd-meta { margin-top: 4px; font-size: 11px; }
+  .focus-left .cmd-brief { margin-top: 8px; padding: 0 0 0 8px; }
+  .focus-left .cmd-brief-text { -webkit-line-clamp: 2; font-size: 12px; }
+  .focus-left .cmd-readouts { margin-top: 6px; }
+  .fleet-grid { padding-top: 9px; }
+  .fleet-grid-head, .fleet-grid-row { grid-template-columns: minmax(0,1fr) 12% 16% 11% 12%; gap: 3px; font-size: 10px; letter-spacing: 0; }
+  .fleet-grid-row { font-size: 11px; padding: 5px 1px; }
+  .fleet-grid-row .fg-num { font-size: 11px; }
+  .focus-right .plot-next-meta { display: none; }
+  .focus-right .plot-next-item { grid-template-columns: 33px minmax(0,1fr); }
+  .focus-right .cmd-actions { gap: 5px; }
+  .focus-right .cmd-btn, .focus-right .cmd-choice { height: 28px; }
+  .cmd-focus .focus-right .cmd-btn-primary { height: 34px; font-size: 13px; }
+  .focus-right .plot-next-item, .deck-log-item { padding: 4px 1px; gap: 5px; }
+  .deck-log-item { font-size: 11px; }
+  .log-list { max-height: 94px; }
+  .cockpit:not(.has-command) .focus-right :is(.plot-next-item,.deck-log-item) { padding-block: 4px; }
+  .focus-tab { padding: 0 12px; font-size: 10px; letter-spacing: 0; }
+  .focus-plot .plot-key { font-size: 10px; }
+  .focus-plot .plot-key::after { width: 40px; }
+  .focus-plot .plot-key strong { font-size: 20px; }
+  .filter-bar { min-height: 40px; padding: 4px 14px; }
+  .board { padding-inline: 10px; gap: 9px; }
+  .lane-header { padding: 7px 9px; }
+}
+@media (max-width: 1180px) {
+  .sidebar { width: clamp(172px,17.6vw,200px); padding-inline: 9px; }
+  .topbar { padding-inline: 12px; }
+  .topbar .agent-tab { padding-inline: 8px; }
+  .fg-meter { display: none; }
+  .board .sc-head { gap: 4px; }
+  .lane-rail { gap: 1px; }
+  .filter-bar .sys-bus { gap: 10px; }
+  .sys-item:nth-child(3) { display: none; }
+  .stat-pill[data-stat="running"] { display: none; }
+}
+@media (min-width: 901px) and (max-width: 1010px) {
+  .cmd-focus { --dial: 260px; --plot-w: 292px; column-gap: 9px; padding-inline: 11px; }
+  .focus-left .cmd-readouts { display: none; }
+  .fleet-grid-head, .fleet-grid-row { grid-template-columns: minmax(0,1fr) 23px 31px 22px 24px; gap: 2px; }
+  .fleet-grid-row .fg-name { display: block; }
+  .focus-tab { max-width: none; }
+  .plot-key span::before { display: none; }
+  .deck-log-time, .board .sc-cmd-tag, .sys-item:nth-child(2) { display: none; }
+  .focus-right .plot-next-item:nth-child(n+5) { display: none; }
+}
+@media (max-width: 900px) {
+  .topbar { height: auto; min-height: 0; padding: 6px 10px 0; gap: 0 5px; }
+  .workspace { height: auto; }
+  .sidebar { width: 284px; transition-duration: 180ms; }
+  .brand { gap: 6px; }
+  #brand-title { font-size: 17px; }
+  .brand-icon { height: 26px; width: 26px; }
+  .topbar .agent-tabs { flex: 1 0 100%; margin: 5px 0 0; max-width: 100%; gap: 0; }
+  .topbar .agent-tab { flex: 1 0 auto; padding: 8px 3px; font-size: clamp(9px,2.73vw,12px); }
+  .cockpit-main { padding: 9px 9px 0; }
+  .cmd-focus {
+    --dial: clamp(218px,min(69vw,34vh),294px); --plot-w: calc(var(--dial) + 78px);
+    display: flex; flex-direction: column; padding: 29px 13px 12px;
+  }
+  .cmd-focus::after, .cmd-focus::before {
+    clip-path: polygon(14px 0,calc(100% - 14px) 0,100% 14px,100% calc(100% - 14px),calc(100% - 14px) 100%,14px 100%,0 calc(100% - 14px),0 14px);
+  }
+  .focus-tab { max-width: calc(100% - 44px); top: 0; padding-inline: 17px; }
+  .focus-left .cmd-title, .cockpit:not(.has-command) .cmd-title { margin-top: 5px; font-size: 18px; }
+  .cockpit:not(.has-command) .cmd-title { font-size: 21px; }
+  .cmd-focus-top, .cmd-focus-tag, .cmd-focus-hint { min-height: 14px; font-size: 10.5px; }
+  .focus-left .cmd-meta { margin-top: 4px; font-size: 11px; }
+  .focus-left .cmd-brief { margin-top: 8px; }
+  .cmd-brief-label { display: none; }
+  .focus-left .cmd-brief-text { font-size: 12px; -webkit-line-clamp: 2; }
+  .fleet-grid, .focus-left .cmd-readouts, .cmd-actions-label, .focus-right .plot-next, .deck-log { display: none; }
+  .cockpit:not(.has-command) .cmd-readouts { margin: 12px 0 1px; }
+  .summary-count { flex-direction: row; align-items: baseline; gap: 6px; font-size: 10px; }
+  .summary-count strong { font-size: 18px; }
+  .summary-count i { display: none; }
+  .cmd-title strong { font-size: 1.16em; }
+  .focus-plot { margin-block: 11px 0; max-width: var(--plot-w); gap: 0; }
+  .focus-plot .plot-key { left: 0; gap: 3px; }
+  .focus-plot :is(.plot-key.is-auto,.plot-key.is-idle) { left: auto; right: 0; }
+  .focus-plot .plot-key strong { font-size: 19px; }
+  .focus-plot .plot-key::after { width: 36px; }
+  .plot-caption { font-size: 10px; padding-top: 5px; }
+  .plot-core-state { font-size: 9px; }
+  .focus-right { margin-top: 4px; }
+  .focus-right .cmd-actions { display: flex; flex-flow: row wrap; padding: 0; gap: 6px; }
+  .focus-right .cmd-actions-row { flex: 0 0 auto; }
+  .focus-right .cmd-choice { height: 30px; }
+  .focus-right .cmd-btn, .cmd-focus .focus-right .cmd-btn-primary { height: 36px; font-size: 11.5px; padding: 0 8px; }
+  .filter-bar { flex-wrap: nowrap; gap: 6px; min-height: 46px; padding: 7px 12px 4px; }
+  .board-heading { gap: 1px; flex: 1; }
+  .board-heading h1 { font-size: 13px; }
+  #filter-desc { max-width: 100%; padding: 0; border: 0; font-size: 10.5px; }
+  .filter-bar .sys-bus { display: none; }
+  #btn-filter-follow { padding: 0 0 0 7px; }
+  .mobile-lane-tabs { margin: 4px 10px 6px; border-radius: 2px; top: 72px; padding: 2px; }
+  .m-lane-btn { border-radius: 1px; padding-block: 9px; }
+  .board { display: block; padding: 0 10px 20px; }
+  .board .lane-column { scroll-margin-top: 121px; }
+  .lane-header { display: none; }
+  .board .session-card:is(.dc-card,.cr-card,.dv-card) { padding-inline: 6px; }
+  .board .dc-card .sc-foot .dc-cta { height: 38px; }
+}
+@media (max-width: 360px) {
+  .topbar { padding-inline: 6px; gap: 0 3px; }
+  .brand-icon { display: none; }
+  .focus-right .cmd-actions-row .cmd-btn { padding-inline: 5px; }
+  .cmd-focus { padding-inline: 10px; }
+  .plot-key span::before { display: none; }
+}
+
+/* ================= Cockpit v18 · 项目与会话 =================
+   上方图例统计全舰队，下方三列只统计当前范围。 */
+.plot-key.is-auto small { font-size: 10.5px; color: var(--text-2); letter-spacing: .02em; }
+.project-tree .project-sub { flex: none; min-height: 30px; max-width: 100%; }
+.project-item.is-cruising > svg { display: none; }
+.project-item.is-cruising::before {
+  content: ''; width: 13px; height: 13px; margin-inline: 1px; flex: none; background: #a9c2cc;
+  clip-path: polygon(50% 0,100% 50%,50% 100%,0 50%,50% 0,50% 25%,25% 50%,50% 75%,75% 50%,50% 25%);
+}
+.board { grid-template-columns: 1.06fr 1.08fr 1fr; }
+.board .lane-header {
+  gap: 5px; padding: 8px 12px; border: 0; border-bottom: 1px solid var(--border);
+  box-shadow: inset 0 2px var(--lane-color);
+  background: linear-gradient(105deg, color-mix(in srgb,var(--lane-color) 12%,transparent),var(--subtle));
+}
+.board .lane-header .lane-dot {
+  display: block; width: 11px; height: 11px; margin-right: 3px; border-radius: 0;
+  background: var(--lane-color); box-shadow: none; clip-path: polygon(50% 0,100% 96%,50% 72%,0 96%);
+}
+.board .lane-auto .lane-dot { clip-path: polygon(50% 0,100% 50%,50% 100%,0 50%,50% 0,50% 25%,25% 50%,50% 75%,75% 50%,50% 25%); }
+.board .lane-ready .lane-dot { clip-path: polygon(50% 0,100% 80%,50% 64%,0 80%); }
+.board .lane-title { font-size: 13px; letter-spacing: .04em; }
+.lane-projects, .lane-unit { color: var(--text-2); font-size: 11px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.lane-projects { margin-left: auto; padding-right: 11px; border-right: 1px solid var(--border-strong); }
+.board .lane-header .lane-count { margin-left: 5px; padding: 0; min-width: 0; font: 550 20px/1 var(--mono); }
+.lane-unit { order: 4; }
+#filter-chips:empty { display: none; }
+#filter-chips .btn {
+  border-radius: 2px; height: 26px; background: none; color: var(--text-2); font-size: 11px;
+  border: 1px solid var(--border-strong); white-space: nowrap;
+}
+#filter-chips .btn:hover { background: var(--subtle); color: var(--text); }
+.board .project-jump { min-width: 0; }
+.board .project-jump.is-linked { background: var(--subtle); box-shadow: inset 2px 0 var(--lane-color); }
+
+/* 对照时沿用驾驶舱的三种泳道色，按列比较每个项目的实际会话数。 */
+#btn-project-compare {
+  gap: 6px; color: var(--text-2); padding: 0 6px; height: 28px;
+  flex: none; font-size: 11px; border-radius: 2px;
+}
+#btn-project-compare:is(:hover,[aria-pressed="true"]) { background: var(--subtle); color: var(--text); }
+.comparing :is(.mobile-lane-tabs,.lane-column) { display: none; }
+.project-sheet { grid-column: 1 / -1; min-height: 0; display: flex; flex-direction: column; }
+.sheet-grid {
+  display: grid; align-items: center; grid-template-columns: minmax(0,1.5fr) minmax(0,1.3fr) repeat(3,1fr) 80px 24px;
+  column-gap: clamp(8px,1.6vw,30px); padding-inline: 12px 4px;
+}
+.sheet-head {
+  flex: none; height: 37px; color: var(--text-2); background: var(--subtle);
+  border-block: 1px solid var(--border-strong); font-size: 11px;
+  clip-path: polygon(0 0,calc(100% - 10px) 0,100% 10px,100% 100%,0 100%);
+}
+.sheet-head button, .sheet-row {
+  cursor: pointer; color: inherit; font-size: inherit; border: 0; background: none;
+  transition: background-color 160ms ease, color 160ms ease; outline-offset: -2px;
+}
+.sheet-head button { text-align: right; font-weight: 600; height: 100%; padding: 0; }
+.sheet-head button[aria-pressed="true"] { box-shadow: inset 0 2px currentColor; }
+.sheet-head button[aria-pressed="true"]::before { content: '↓'; padding-right: 4px; }
+.sheet-head button:hover { background: var(--subtle); }
+#sheet-total { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sheet-head [data-order="needs_attention"], .sheet-cell.needs_attention { color: var(--warn); }
+.sheet-head [data-order="autopilot"], .sheet-cell.autopilot { color: var(--info); }
+.sheet-head [data-order="ready_or_done"], .sheet-cell.ready_or_done { color: var(--ok); }
+#sheet-list { overflow-y: auto; scrollbar-width: thin; scrollbar-color: var(--border-strong) transparent; }
+.sheet-row {
+  text-align: left; width: 100%; border-bottom: 1px solid var(--border); font-size: 12px;
+  padding-block: 2px; color: var(--text);
+}
+.sheet-row:is(.is-linked,:hover,:focus-visible) { background: var(--subtle); box-shadow: inset 2px 0 var(--accent); }
+.sheet-row .cruise-name { padding-left: 0; }
+.sheet-row .cruise-name b { font-size: 13px; }
+.sheet-row .cruise-name svg, .sheet-row > svg { color: var(--text-3); }
+.sheet-agents { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font-size: 11px; color: var(--text-2); }
+.sheet-cell { display: grid; grid-template-columns: minmax(0,1fr) 3ch; align-items: center; gap: 7px; text-align: right; font: 500 13px var(--mono); }
+.sheet-cell i { display: block; height: 5px; background: var(--subtle); }
+.sheet-cell i::before { content: ''; display: block; width: var(--share); height: 100%; background: currentColor; opacity: .82; }
+.sheet-cell.zero, .sheet-row time { color: var(--text-3); }
+.sheet-row time { font-size: 11px; text-align: right; white-space: nowrap; }
+
+/* 列名和每个项目用同一组列宽。排序按钮留在滚动区外。 */
+.lane-auto {
+  --count-width: clamp(34px,3.2vw,54px);
+  --action-width: 52px;
+  --project-cols: minmax(0,1fr) repeat(3,var(--count-width));
+}
+.cruise-columns, .cruise-index, .cruise-head {
+  display: grid; grid-template-columns: var(--project-cols) var(--action-width);
+  align-items: center; flex: none; min-width: 0;
+}
+.cruise-columns {
+  height: 29px; border-bottom: 1px solid var(--border);
+  text-align: center; font-size: 10.5px; color: var(--text-2); letter-spacing: .05em;
+}
+.cruise-sort { display: flex; align-items: center; gap: 12px; padding-left: 11px; white-space: nowrap; }
+.cruise-sort .mobile-projects, #cruise-order:not(.hidden) + #cruise-project-label { display: none; }
+#cruise-order, .cruise-index, .cruise-toggle, .cruise-filter {
+  border: 0; border-radius: 0; padding: 0; background: none; color: inherit; cursor: pointer;
+  transition: background-color .16s ease, color .16s ease;
+}
+#cruise-order {
+  display: inline-flex; align-items: center; gap: 5px;
+  height: 26px; font-size: 11px; color: var(--info);
+}
+#cruise-order:hover { color: var(--text); }
+.cruise-group { flex: none; min-width: 0; }
+.cruise-head, .cruise-index {
+  width: 100%; text-align: left; color: var(--text); border-bottom: 1px solid var(--border);
+}
+.cruise-head {
+  position: sticky; top: 0; z-index: 2; background: var(--bg);
+  transition: background-color .16s ease;
+}
+.cruise-head:has([aria-expanded="true"]) {
+  background: color-mix(in srgb,var(--bg) 92%,var(--info)); box-shadow: inset 2px 0 var(--info);
+}
+.cruise-head:is(:hover,.is-linked), .cruise-index:is(:hover,.is-linked) {
+  background: color-mix(in srgb,var(--bg) 85%,var(--info)); box-shadow: inset 2px 0 var(--info);
+}
+.cruise-toggle {
+  display: grid; grid-column: 1 / 5; grid-template-columns: var(--project-cols);
+  text-align: left; align-items: center; min-width: 0;
+}
+.cruise-name {
+  display: flex; min-width: 0; align-items: center; gap: 9px;
+  padding: 0 4px 0 12px; min-height: 34px;
+}
+.cruise-name b { display: flex; min-width: 0; font-size: 14px; font-weight: 650; letter-spacing: .01em; }
+.cruise-name b span, .cruise-agents, .cr-meta { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.cruise-name b span + span { flex-shrink: 0; max-width: 50%; }
+.cruise-name svg, .cruise-index > svg { color: var(--info); flex: none; width: 14px; height: 14px; }
+.cruise-index > svg { justify-self: center; }
+.cruise-name i {
+  width: 7px; height: 7px; flex: none; transform: rotate(45deg);
+  border: solid var(--info); border-width: 1.5px 1.5px 0 0; transition: transform 160ms ease;
+}
+.cruise-toggle[aria-expanded="true"] i { transform: translateY(-1px) rotate(135deg); }
+.cruise-num { color: var(--text); font: 500 13px/1 var(--mono); text-align: center; }
+.cruise-num.needs_attention { color: var(--warn); }
+.cruise-num.autopilot { font-size: 16px; color: var(--info); font-weight: 650; }
+.cruise-num.ready_or_done { color: var(--ok); }
+.cruise-num.zero { color: var(--text-3); }
+.cruise-filter {
+  height: 30px; align-self: start; margin-top: 2px; color: var(--info); font-size: 11.5px;
+  background: linear-gradient(var(--border-strong),var(--border-strong)) left center / 1px 14px no-repeat;
+}
+.cruise-filter:hover { color: var(--text); background-color: var(--info-soft); }
+.cruise-glance {
+  grid-column: 1 / -1; display: flex; align-items: center; gap: 12px; min-width: 0;
+  padding: 0 10px 9px 28px; font-size: 11px; line-height: 1.4; color: var(--text-2);
+}
+.cruise-toggle[aria-expanded="true"] .cruise-glance { display: none; }
+.cruise-agents { flex: 1; }
+.cruise-running { color: var(--info); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.cruise-running.is-quiet { color: var(--text-2); }
+.cruise-glance time, .cr-time { color: var(--text-3); font-size: 10.5px; white-space: nowrap; }
+.cruise-index .cruise-glance { padding-inline: 35px 14px; }
+.board .session-card.cr-card { padding: 9px 10px 7px 26px; }
+.board .cr-card::before {
+  content: ''; position: absolute; inset: 0 auto 0 15px;
+  border-left: 1px solid color-mix(in srgb,var(--info) 42%,transparent);
+}
+.board .cr-card::after {
+  content: ''; position: absolute; left: 15px; top: 20px; width: 7px; height: 1px;
+  background: color-mix(in srgb,var(--info) 42%,transparent);
+}
+.board .cr-card:last-child::before { bottom: auto; height: 20px; }
+.board .cr-card .sc-title { font-size: 14px; margin: 4px 0; line-height: 1.42; }
+.board .cr-card .cr-live-text { font-size: 12px; line-height: 1.55; -webkit-line-clamp: 2; }
+.cr-live-text span { margin-right: 6px; font-size: 11px; color: var(--info); font-weight: 600; }
+.board .cr-card .cr-foot { margin-top: 5px; flex-wrap: nowrap; gap: 5px; }
+.cr-meta { font-size: 10.5px; color: var(--text-3); font-family: var(--mono); }
+.cr-card .sc-link { color: var(--text-2); border-radius: 2px; }
+.cr-card .sc-link:hover { color: var(--text); }
+.cr-card .sc-prov { overflow: hidden; text-overflow: ellipsis; }
+.cr-card .sc-watch, .cr-time { flex: none; }
+.cruise-sessions:has(.cr-card:nth-child(2)) :is(.cr-live-text,.sc-title) { -webkit-line-clamp: 1; }
+.board :is(.cruise-index,.cruise-toggle,.cruise-filter,#cruise-order):focus-visible { outline-offset: -2px; }
+
+@media (max-width: 1180px) {
+  .sheet-grid { column-gap: 13px; grid-template-columns: minmax(0,2fr) minmax(0,1.3fr) repeat(3,1fr) 65px 15px; }
+  .lane-auto { --count-width: 33px; --action-width: 44px; }
+  .board .lane-header { padding: 7px; gap: 4px; }
+  .board .lane-header .lane-count { font-size: 17px; margin-left: 3px; }
+  .lane-projects { padding-right: 7px; }
+  .lane-projects, .lane-unit { font-size: 10.5px; }
+  .cruise-name b { font-size: 13px; }
+  .cruise-glance { gap: 7px; }
+  .cruise-index .cruise-glance { padding-left: 12px; }
+  .board .session-card.cr-card { padding-right: 5px; }
+  .plot-key.is-auto small { font-size: 10px; }
+}
+@media (max-width: 900px) {
+  .lane-auto { --count-width: clamp(34px,10vw,54px); --action-width: 48px; }
+  .board-wrap { --tabs-bottom: 112px; }
+  #btn-project-compare { padding-inline: 3px; gap: 4px; }
+  .comparing #filter-bar {
+    position: sticky; top: 72px; height: 46px; scroll-margin-top: 72px; z-index: 5; background: var(--bg);
+  }
+  .sheet-head { position: sticky; top: 118px; z-index: 4; background: var(--panel); clip-path: none; }
+  #sheet-list { overflow: visible; }
+  .sheet-grid { grid-template-columns: minmax(0,1fr) repeat(3,11%) 18% 12px; column-gap: 4px; padding-inline: 5px; }
+  .sheet-head button[aria-pressed="true"]::before { padding-right: 1px; }
+  .sheet-head .sheet-agents, .sheet-cell i { display: none; }
+  .sheet-cell { display: block; }
+  .sheet-row { padding-block: 6px; row-gap: 2px; scroll-margin-top: 156px; }
+  .sheet-row .sheet-agents { grid-area: 2 / 1 / 3 / -1; padding-left: 21px; font-size: 10.5px; }
+  .sheet-row .cruise-name { min-height: 24px; gap: 7px; }
+  .sheet-row time { font-size: 10px; }
+  #mobile-lane-tabs { background: var(--bg); height: 40px; }
+  .cruise-columns {
+    height: 34px; font-size: 11px; position: sticky; top: var(--tabs-bottom);
+    z-index: 3; background: var(--bg);
+  }
+  .cruise-sort { padding-left: 7px; gap: 9px; }
+  .cruise-sort .mobile-projects { display: inline; }
+  #cruise-project-label { display: none; }
+  #cruise-order { height: 32px; }
+  .cruise-head { top: calc(var(--tabs-bottom) + 34px); }
+  .cruise-group { scroll-margin-top: calc(var(--tabs-bottom) + 34px); }
+  .cr-card { scroll-margin-top: calc(var(--tabs-bottom) + 75px); }
+  .cruise-name { min-height: 40px; }
+  .cruise-name b { font-size: 14px; }
+  .cruise-filter { height: 38px; margin-top: 1px; font-size: 12px; }
+  .cruise-glance { font-size: 11.5px; gap: 10px; }
+  .cr-card .sc-link { padding: 8px; }
+  .cr-card .star-btn { height: 28px; width: 28px; }
+  .board .session-card.cr-card { padding: 8px 6px 6px 25px; }
+  .board .cr-card::after { top: 22px; }
+  .board .cr-card:last-child::before { height: 22px; }
+  #filter-chips .btn { padding-inline: 6px; font-size: 10.5px; }
+  .plot-key.is-auto small { display: none; }
+}
+@media (max-width: 360px) {
+  #btn-project-compare svg, .sheet-row .cruise-name svg { display: none; }
+  .sheet-row .sheet-agents { padding-left: 0; }
+  .sheet-head button { font-size: 10px; }
+  .cruise-sort { font-size: 10px; gap: 6px; }
+  #cruise-order { font-size: 10px; gap: 3px; }
+  .cruise-glance { padding-left: 12px; gap: 6px; }
+}
+
 </style>
 </head>
 <body>
@@ -3353,10 +4037,13 @@ button.plot-key:hover { color: var(--text); }
   </button>
   <div class="brand">
     <div class="brand-icon" aria-hidden="true">
-      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="5.4"/><circle cx="12" cy="12" r="1.6" fill="currentColor" stroke="none"/><path d="M12 1.8v4.8M12 17.4v4.8M1.8 12h4.8M17.4 12h4.8M4.8 4.8l3.4 3.4M15.8 15.8l3.4 3.4M19.2 4.8l-3.4 3.4M8.2 15.8l-3.4 3.4"/></svg>
+      <svg width="32" height="32" viewBox="0 0 36 36" fill="currentColor">
+        <path d="M18 1 30 28 18 21 6 28zm0 10-4 10 4-2.4 4 2.4z" fill-rule="evenodd"/>
+        <path d="m2 18 7-7-6 14zm32 0-7-7 6 14zM9 29l9-5 9 5-9 5z" opacity=".62"/>
+      </svg>
     </div>
     <span id="brand-title">Helm</span>
-    <span class="brand-tag">舰桥</span>
+    <span class="brand-tag">舰队指挥</span>
     <span class="conn-dot" id="conn-dot" title="实时连接状态"></span>
   </div>
 
@@ -3425,7 +4112,7 @@ button.plot-key:hover { color: var(--text); }
           <span class="focus-tab"><b>舰队态势</b><span id="plot-scope">读取中</span></span>
           <div class="focus-left">
             <div class="cmd-focus-top">
-              <span class="cmd-focus-tag"><i class="cmd-lamp" aria-hidden="true"></i>当前指令</span>
+              <span class="cmd-focus-tag"><i class="cmd-lamp" aria-hidden="true"></i><span id="focus-label">当前指令</span></span>
               <span class="cmd-focus-hint" id="command-focus-hint">读取中</span>
             </div>
             <button type="button" class="cmd-title" id="command-focus-main" disabled>
@@ -3442,27 +4129,55 @@ button.plot-key:hover { color: var(--text); }
             <div class="cmd-readouts" id="deck-readouts" aria-label="当前指令读数"></div>
             <div class="fleet-grid" id="fleet-grid" aria-label="编队统计"></div>
           </div>
-          <div class="focus-plot" id="fleet-plot" aria-label="舰队态势">
+          <div class="focus-plot" id="fleet-plot" aria-label="全舰队态势，内圈优先，各环按顺时针排列">
             <div class="plot-dial" id="plot-dial">
               <svg class="plot-guides" id="plot-guides" aria-hidden="true"></svg>
-              <div class="plot-units" id="plot-units"></div>
+              <div class="plot-units" id="plot-units" role="group" aria-label="舰队会话，方向键按优先级浏览，回车查看详情"></div>
               <div class="plot-needle" id="plot-needle"><i></i></div>
               <div class="plot-core">
+                <!-- 旗舰俯视图。船身随当前指令状态着色，镜像复用两侧舰翼。 -->
+                <svg class="flagship" viewBox="-58 -3 116 113" fill="none" aria-hidden="true">
+                  <defs>
+                    <linearGradient id="hull-light" x1="0" x2=".75" y1="0" y2="1">
+                      <stop stop-color="currentColor" stop-opacity=".95"/>
+                      <stop offset=".54" stop-color="currentColor" stop-opacity=".34"/>
+                      <stop offset="1" stop-color="currentColor" stop-opacity=".06"/>
+                    </linearGradient>
+                    <g id="hull-wing" stroke="currentColor" stroke-linejoin="round">
+                      <path d="M5 26 16 43 22 46 29 65 37 68 47 81 48 93 31 86 28 91 12 88 5 94Z" fill="url(#hull-light)" stroke-width="1.2"/>
+                      <path d="m7 40 10 15 6 19 18 10-13-4-3 5-13-3z" fill="var(--ck-field)"/>
+                      <path d="m9 33 9 19 3 2 8 19 18 13M23 74l-6-1-3-13m0 19 6 1 4 6M32 74l6 3" opacity=".8"/>
+                      <path d="M17 30v19l4 7V38zM36 51v21l6 5V64zM49 73v19l4 4V82z" fill="currentColor" stroke="none"/>
+                      <path d="M11 60l6 12v23l-8 4V69zm10 18 5 4v11l-5 2z" fill="var(--ck-field)"/>
+                      <path d="M12 68v18m2-15v17m8-6v7M10 94l6-3m6 1 3-1" stroke-width="1.5"/>
+                      <path d="M0 0 5 15v7l5 12v17l3 9v14L6 90v11H0" fill="url(#hull-light)" stroke-width="1.2"/>
+                      <path d="M1 8v27l4 14v21L1 82V56L0 51M4 24l2 14 3 6m-1 5 3 13-3 9M5 85l-2 7v6h3" fill="var(--ck-field)" stroke-width=".85"/>
+                      <path d="M2 19v7M7 54v9M2 105h5m4-3 5-2" stroke-width="2"/>
+                    </g>
+                  </defs>
+                  <use href="#hull-wing"/><use href="#hull-wing" transform="scale(-1 1)"/>
+                  <path d="M0 4v31m0 42v24" stroke="currentColor" stroke-width="1.4"/>
+                </svg>
                 <span class="plot-core-index" id="deck-command-index">--</span>
                 <span class="plot-core-state" id="deck-command-state">读取中</span>
               </div>
             </div>
             <span class="plot-legend">
-              <button type="button" class="plot-key is-attn" data-deck-lane="needs_attention" title="前往等你拍板泳道"><i></i>待拍板<strong id="plot-attn">0</strong></button>
-              <button type="button" class="plot-key is-auto" data-deck-lane="autopilot" title="前往自动驾驶泳道"><i></i>推进<strong id="plot-auto">0</strong></button>
-              <button type="button" class="plot-key is-ready" data-deck-lane="ready_or_done" title="前往待验收泳道"><i></i>交付<strong id="plot-ready">0</strong></button>
-              <span class="plot-key is-idle"><i></i>空闲</span>
-              <span class="plot-key is-current"><i></i>当前指令</span>
+              <button type="button" class="plot-key is-attn" data-deck-lane="needs_attention" title="待拍板，砖红色为中断。前往拍板泳道"><span>待拍板</span><strong id="plot-attn">0</strong></button>
+              <button type="button" class="plot-key is-auto" data-deck-lane="autopilot" title="前往自动驾驶泳道"><span>自动推进</span><strong id="plot-auto">0</strong><small id="plot-auto-projects"></small></button>
+              <button type="button" class="plot-key is-ready" data-deck-lane="ready_or_done" data-plot-status="completed" title="前往验收与归档泳道"><span>已完成</span><strong id="plot-ready">0</strong></button>
+              <button type="button" class="plot-key is-idle" data-deck-lane="ready_or_done" data-plot-status="idle" title="前往验收与归档泳道"><span>空闲</span><strong id="plot-idle">0</strong></button>
             </span>
+            <div id="plot-caption" class="plot-caption"></div>
           </div>
           <div class="focus-right">
             <div class="cmd-actions">
-              <span class="cmd-actions-label">指令键</span>
+              <span class="cmd-actions-label" id="action-label">指令键</span>
+              <button type="button" class="cmd-btn cmd-btn-primary ck-key" id="deck-navigate" disabled>查看全部项目</button>
+              <div class="cmd-actions-row" id="deck-standby-actions">
+                <button type="button" class="cmd-btn ck-key" id="deck-follow">管理关注</button>
+                <button type="button" class="cmd-btn ck-key" id="deck-dispatch">新建派单</button>
+              </div>
               <div class="cmd-choices" id="deck-choice-actions"></div>
               <button type="button" class="cmd-btn cmd-btn-primary ck-key" id="deck-primary-action" disabled>等待指令</button>
               <div class="cmd-actions-row">
@@ -3470,25 +4185,28 @@ button.plot-key:hover { color: var(--text); }
                 <button type="button" class="cmd-btn cmd-btn-quiet ck-key" id="deck-verify-action" disabled>包校验</button>
               </div>
             </div>
-            <div class="deck-log" id="deck-log" aria-label="最近动作"></div>
             <div class="plot-next" id="deck-next" aria-label="接下来待处理"></div>
+            <div class="deck-log" id="deck-log" aria-label="最近动作"></div>
           </div>
         </div>
-      </div>
-      <div class="sys-bus" aria-label="系统总线">
-        <span class="sys-bus-name">系统总线</span>
-        <span class="sys-item"><span>推进</span><strong id="deck-running">0</strong></span>
-        <span class="sys-item"><span>看护</span><strong id="deck-watched">0</strong></span>
-        <span class="sys-item"><span>会话总数</span><strong id="deck-total-bus">0</strong></span>
-        <span class="sys-conn" id="deck-connection"><i></i><span id="deck-connection-text">连接中</span></span>
       </div>
     </section>
     <div class="filter-bar" id="filter-bar">
       <div class="board-heading">
-        <h1>任务队列</h1>
+        <h1 id="board-title">任务队列</h1>
         <span id="filter-desc">关注视图 · 全部 Agent</span>
       </div>
       <span id="filter-chips"></span>
+      <button type="button" class="btn btn-sm btn-ghost" id="btn-project-compare" aria-controls="project-sheet" aria-pressed="false">
+        <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M1.5 2.5h13v11h-13zM2 6h12M2 10h12M7 6v7M11 6v7"/></svg>
+        <span>项目对照</span>
+      </button>
+      <div class="sys-bus" aria-label="当前范围">
+        <span class="sys-item"><span>会话</span><strong id="deck-total-bus">0</strong></span>
+        <span class="sys-item"><span>运行</span><strong id="deck-running">0</strong></span>
+        <span class="sys-item"><span>看护</span><strong id="deck-watched">0</strong></span>
+        <span class="sys-conn" id="deck-connection"><i></i><span id="deck-connection-text">连接中</span></span>
+      </div>
       <button type="button" class="btn btn-sm btn-ghost" id="btn-filter-follow">管理关注列表</button>
     </div>
     <div class="mobile-lane-tabs" id="mobile-lane-tabs">
@@ -3498,6 +4216,17 @@ button.plot-key:hover { color: var(--text); }
     </div>
 
     <main class="board" id="board">
+      <section id="project-sheet" class="project-sheet hidden" aria-label="按项目对照三条泳道">
+        <div class="sheet-head sheet-grid">
+          <span id="sheet-total"></span>
+          <span class="sheet-agents">参与编队</span>
+          <button type="button" data-order="needs_attention">拍板</button>
+          <button type="button" data-order="autopilot">推进</button>
+          <button type="button" data-order="ready_or_done">交付</button>
+          <button type="button" data-order="updated">更新</button>
+        </div>
+        <div id="sheet-list"></div>
+      </section>
       <section class="lane-column lane-attn mobile-active" data-lane="needs_attention">
         <div class="lane-header">
           <div class="lane-head-row">
@@ -3505,10 +4234,8 @@ button.plot-key:hover { color: var(--text); }
             <h2 class="lane-title">等你拍板</h2>
             <span class="lane-count" id="cnt-attn">0</span>
           </div>
-          <div class="lane-head-sub">
-            <span class="lane-rail" id="lane-rail-needs_attention" aria-hidden="true"></span>
-            <span class="lane-sub">需要你决策，才会继续</span>
-          </div>
+          <span class="lane-projects"></span>
+          <span class="lane-unit">会话</span>
         </div>
         <div class="lane-cards" id="lane-needs_attention"></div>
       </section>
@@ -3520,10 +4247,20 @@ button.plot-key:hover { color: var(--text); }
             <h2 class="lane-title">自动驾驶中</h2>
             <span class="lane-count" id="cnt-auto">0</span>
           </div>
-          <div class="lane-head-sub">
-            <span class="lane-rail" id="lane-rail-autopilot" aria-hidden="true"></span>
-            <span class="lane-sub">自主巡航，无需盯守</span>
+          <span class="lane-projects"></span>
+          <span class="lane-unit">会话</span>
+        </div>
+        <div class="cruise-columns hidden" id="cruise-columns">
+          <div class="cruise-sort">
+            <span class="mobile-projects"></span>
+            <button type="button" id="cruise-order">
+              <svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M1 3h9M1 8h6M1 13h3M12 5v8m-3-3 3 3 3-3"/></svg>
+              <span>最近更新</span>
+            </button>
+            <span id="cruise-project-label">项目</span>
           </div>
+          <span>拍板</span><span>推进</span><span>交付</span>
+          <span id="cruise-action-label"></span>
         </div>
         <div class="lane-cards" id="lane-autopilot"></div>
       </section>
@@ -3535,10 +4272,8 @@ button.plot-key:hover { color: var(--text); }
             <h2 class="lane-title">待验收与归档</h2>
             <span class="lane-count" id="cnt-done">0</span>
           </div>
-          <div class="lane-head-sub">
-            <span class="lane-rail" id="lane-rail-ready_or_done" aria-hidden="true"></span>
-            <span class="lane-sub">成果已靠港，等待验收</span>
-          </div>
+          <span class="lane-projects"></span>
+          <span class="lane-unit">会话</span>
         </div>
         <div class="lane-cards" id="lane-ready_or_done"></div>
       </section>
@@ -3858,6 +4593,11 @@ const state = {
   dispatchSubdir: '',
   viewMode: localStorage.getItem('helm_view_mode') || 'followed',
   laneExpanded: {},
+  cruiseOrder: 'recent',
+  cruiseOpen: new Map(),
+  queueParent: null,
+  compareProjects: false,
+  projectOrder: 'autopilot',
   followedSessionsOnly: false,
   fpTab: 'projects',
   fpAgent: 'all',
@@ -3881,7 +4621,6 @@ const PLOT_WINGS = [
   { key: 'workbuddy', name: 'WorkBuddy', providers: ['workbuddy'] },
   { key: 'minimax', name: 'MiniMax', providers: ['minimax'] },
 ];
-const PLOT_LANE_ORDER = { needs_attention: 0, autopilot: 1, ready_or_done: 2 };
 const TURN_NAMES = { completed: '已完成', inProgress: '进行中', failed: '失败', interrupted: '中断' };
 // 圆形态势：环 = 泳道（内圈最急），环内角度 = 真实优先级次序，中心圆盘 = 当前指令
 const PLOT_LANES = [
@@ -3890,74 +4629,41 @@ const PLOT_LANES = [
   { key: 'ready_or_done', name: '交付' },
 ];
 
-// 圆盘几何完全由圆盘实际宽度推导：窗口多宽，环就排多少圈
+// 先按圆周可容纳的单元数分配圈数，再分摊剩余径向空间。
+// 让最后一圈靠近外缘，保证窄屏也不会把末尾的会话挤出图外。
 function plotGeometry(dialW) {
-  const core = Math.round(dialW * 0.09);
-  const first = Math.round(core + dialW * 0.06);
-  const spacing = Math.max(14, Math.round(dialW * 0.0625));
-  const pad = Math.round(dialW * 0.0375);
-  const maxR = Math.floor(dialW / 2 - pad);
-  const unit0 = Math.max(5, Math.round(dialW * 0.0275));
-  const candidates = [];
-  for (let u = unit0; u >= 4; u--) candidates.push({ unit: u, gap: Math.max(2, Math.round(u * 0.36)) });
-  return { dialW, core, first, spacing, pad, maxR, candidates };
+  return { dialW, core: dialW * .177, first: dialW * .232, maxR: dialW * .451 };
 }
 
-function tryPlanRings(groups, radii, cand, force) {
-  const pitch = cand.unit + cand.gap;
-  const plan = [];
-  let k = 0;
-  for (const g of groups) {
-    if (!g.n) continue;
-    const k0 = k;
-    let acc = 0;
-    while (k < radii.length && acc < g.n) { acc += Math.max(1, Math.floor(2 * Math.PI * radii[k] / pitch)); k++; }
-    if (acc < g.n) {
-      if (!force) return null;
-      k = radii.length;
-      if (k <= k0) break;
-    }
-    const m = k - k0;
-    const base = Math.floor(g.n / m), extra = g.n - base * m;
-    let unit = Math.round(cand.unit * 1.45);
-    const rows = [];
-    for (let j = 0; j < m; j++) {
-      const n = base + (j >= m - extra ? 1 : 0);
-      const p = 2 * Math.PI * radii[k0 + j] / n;
-      rows.push({ r: radii[k0 + j], lane: g.key, n });
-      unit = Math.min(unit, Math.floor(p - cand.gap));
-    }
-    if (unit < 4 && !force) return null;
-    rows.forEach(row => plan.push(Object.assign(row, { unit: Math.max(3, unit) })));
-  }
-  return plan.length ? plan : null;
-}
-
-// 逐个候选（单元由大到小）试排，放得下就用第一个放得下的方案；
-// 圈数少于可用圈数时把圈距拉开，让最外一圈正好落在刻度环上
 function planRings(groups, opt) {
-  const build = spacing => {
-    const radii = [];
-    for (let r = opt.first; r <= opt.maxR + 0.01; r += spacing) radii.push(r);
-    for (const cand of opt.candidates) {
-      const plan = tryPlanRings(groups, radii, cand, false);
-      if (plan) return plan;
+  const { dialW, first, maxR } = opt;
+  const lanes = groups.filter(g => g.n).map(g => ({ ...g, rings: 1 }));
+  if (!lanes.length) return [];
+  // 每条有数据的泳道先占一圈，按圆周最拥挤的泳道追加，最多五圈。
+  // 分配会话时以周长为权重，所有会话都保留，密集时缩小标记。
+  const rows = [];
+  for (let count = lanes.length; count <= 5; count++) {
+    rows.length = 0;
+    let crowded = null;
+    let pitch = dialW * .044;
+    for (const lane of lanes) {
+      const radii = Array.from({length: lane.rings}, (_, i) => count === 1
+        ? (first + maxR) / 2 : first + (maxR - first) * (rows.length + i) / (count - 1));
+      let remaining = lane.n, sum = radii.reduce((a, b) => a + b, 0);
+      for (const r of radii) {
+        const n = Math.round(remaining * r / sum);
+        const spacing = 2 * Math.PI * r / n;
+        if (spacing < pitch) { crowded = lane; pitch = spacing; }
+        const size = lane.key === 'ready_or_done' ? .029 : .043;
+        rows.push({ lane: lane.key, r, n, unit: Math.min(dialW * size, spacing * .78) });
+        remaining -= n;
+        sum -= r;
+      }
     }
-    return null;
-  };
-  let plan = build(opt.spacing);
-  if (!plan) {
-    const radii = [];
-    for (let r = opt.first; r <= opt.maxR + 0.01; r += opt.spacing) radii.push(r);
-    return tryPlanRings(groups, radii, opt.candidates[opt.candidates.length - 1], true);
+    if (!crowded) break;
+    crowded.rings++;
   }
-  const maxRings = Math.floor((opt.maxR - opt.first) / opt.spacing) + 1;
-  if (plan.length > 1 && plan.length < maxRings) {
-    const spread = (opt.maxR - opt.first) / (plan.length - 1);
-    const wider = build(spread);
-    if (wider && wider.length === plan.length) plan = wider;
-  }
-  return plan;
+  return rows;
 }
 
 function plotUnitClass(s) {
@@ -4034,7 +4740,7 @@ async function copyText(text) {
 function relTime(ts) {
   if (!ts) return '';
   const diff = Math.max(0, Date.now() / 1000 - ts);
-  if (diff < 45) return '刚刚';
+  if (diff < 60) return '刚刚';
   if (diff < 3600) return Math.floor(diff / 60) + ' 分钟前';
   if (diff < 86400) return Math.floor(diff / 3600) + ' 小时前';
   const d = new Date(ts * 1000);
@@ -4070,8 +4776,16 @@ function matchesAgent(s) {
   return s.provider === f;
 }
 
+// 同名目录不能合并，根目录和缺失路径也是两种不同的归属。
+function projectPath(cwd) {
+  return cwd ? cwd.replace(/\/+$/, '') || '/' : '';
+}
+const queuePath = s => projectPath(s.cwd);
+
 function matchesProject(s) {
-  if (state.projectFilter) {
+  if (state.queueParent !== null) {
+    if (queuePath(s) !== state.projectFilter) return false;
+  } else if (state.projectFilter) {
     const ok = s.cwd === state.projectFilter || (s.cwd || '').startsWith(state.projectFilter + '/');
     if (!ok) return false;
   }
@@ -4117,12 +4831,12 @@ function renderProjectTree() {
   const allLabel = state.viewMode === 'followed' ? '全部已关注' : '全部项目';
   let html = '';
   if (state.viewMode === 'followed' && (f.sessions || []).length) {
-    html += `<button class="project-item ${state.followedSessionsOnly ? 'active' : ''}" id="btn-only-followed-sessions" title="只看单独星标关注的会话">
+    html += `<button class="project-item ${state.followedSessionsOnly && state.queueParent === null ? 'active' : ''}" id="btn-only-followed-sessions" title="只看单独星标关注的会话">
       <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="flex-shrink:0"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
       <span class="p-name">单独关注的会话</span><span class="p-count">${f.sessions.length}</span>
     </button>`;
   }
-  html += `<button class="project-item ${!state.projectFilter && !state.followedSessionsOnly ? 'active' : ''}" data-path="">
+  html += `<button class="project-item ${!state.projectFilter && !state.followedSessionsOnly && state.queueParent === null ? 'active' : ''}" data-path="">
     <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="flex-shrink:0"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
     <span class="p-name">${allLabel}</span><span class="p-count">${list.length}</span>
   </button>`;
@@ -4132,7 +4846,7 @@ function renderProjectTree() {
   }
 
   for (const p of list) {
-    const active = state.projectFilter === p.path && !state.subFilter;
+    const active = state.projectFilter === p.path && (!state.subFilter || state.queueParent !== null);
     const fProjects = f.projects || [];
     const followed = fProjects.includes(p.path);
     html += `<div class="project-item ${active ? 'active' : ''}" data-path="${esc(p.path)}" title="${esc(p.path)}" style="cursor:pointer">
@@ -4153,10 +4867,19 @@ function renderProjectTree() {
   tree.innerHTML = html;
 
   const onlyFs = $('#btn-only-followed-sessions');
-  if (onlyFs) onlyFs.onclick = () => { state.followedSessionsOnly = true; state.projectFilter = ''; state.subFilter = ''; closeMobileSidebar(); renderAll(); };
+  if (onlyFs) onlyFs.onclick = () => {
+    state.queueParent = null;
+    state.compareProjects = false;
+    state.followedSessionsOnly = true;
+    state.projectFilter = state.subFilter = '';
+    closeMobileSidebar();
+    renderAll();
+  };
 
   $$('.project-item[data-path]', tree).forEach(btn => {
     btn.onclick = () => {
+      state.queueParent = null;
+      state.compareProjects = false;
       state.followedSessionsOnly = false;
       state.projectFilter = btn.dataset.path;
       state.subFilter = '';
@@ -4174,6 +4897,8 @@ function renderProjectTree() {
   $$('.project-sub', tree).forEach(btn => {
     btn.onclick = (e) => {
       e.stopPropagation();
+      state.queueParent = null;
+      state.compareProjects = false;
       state.followedSessionsOnly = false;
       state.subFilter = btn.dataset.sub === state.subFilter ? '' : btn.dataset.sub;
       state.projectFilter = btn.dataset.parent;
@@ -4185,11 +4910,11 @@ function renderProjectTree() {
 
 function renderStats() {
   if (!state.overview) return;
-  const st = state.overview.stats || {};
-  $('#stat-attn').textContent = st.needs_attention || 0;
-  $('#stat-auto').textContent = st.autopilot || 0;
-  $('#stat-done').textContent = st.ready_or_done || 0;
-  $('#stat-run').textContent = st.running || 0;
+  const sessions = state.overview.sessions;
+  $('#stat-attn').textContent = sessions.filter(s => s.lane === 'needs_attention').length;
+  $('#stat-auto').textContent = sessions.filter(s => s.lane === 'autopilot').length;
+  $('#stat-done').textContent = sessions.filter(s => s.lane === 'ready_or_done').length;
+  $('#stat-run').textContent = sessions.filter(s => s.status === 'running').length;
   const ws = state.overview.stats.watched || 0;
   $('#watch-summary').textContent = `看护引擎 ${state.overview.watch_running ? '运行中' : '未启用'} · 已纳管 ${ws} 个会话`;
 }
@@ -4289,6 +5014,14 @@ function parseErrorReason(s) {
   return summary.slice(0, 220) || '会话执行中断，未产出完整结果。';
 }
 
+// 某些工具用截断的提示词作标题，有一级标题时展示原文标题，完整会话名保留在提示和详情里。
+function sessionHeading(s) {
+  const title = s.title || '未命名会话';
+  if (!/(?:\.\.\.|…)$/.test(title)) return title;
+  const heading = String(s.last_agent_message || '').replace(/```[\s\S]*?```/g, '').match(/^#[ \t]+(.{3,72})$/m);
+  return heading && plainText(heading[1]) || title;
+}
+
 function decisionExcerpt(s) {
   if (s.status === 'failed') return { label: '中断原因', text: parseErrorReason(s) };
   const raw = String(s.last_agent_message || '').trim() || String(s.last_user_message || '').trim();
@@ -4313,12 +5046,23 @@ function deckExcerpt(s) {
 }
 
 // 当前指令读数条：只放真实字段，没有的字段不占位
-function renderReadouts(focus) {
+function renderReadouts(focus, lanes) {
   const host = $('#deck-readouts');
-  if (!host) return;
-  if (!focus) { host.innerHTML = ''; return; }
+  if (!focus) {
+    const pending = lanes.needs_attention;
+    const summary = pending.length
+      ? [['中断', 'failed'], ['待选择', 'needs_choice'], ['待确认', 'needs_confirm']]
+        .map(([label, status]) => [label, pending.filter(s => s.status === status).length, status])
+      : [['推进中', lanes.autopilot.length, 'running'], ['已完成', lanes.ready_or_done.filter(s => s.status === 'completed').length, 'completed'],
+        ['空闲', lanes.ready_or_done.filter(s => s.status === 'idle').length, 'idle']];
+    const total = summary.reduce((sum, item) => sum + item[1], 0);
+    host.innerHTML = summary.map(([label, count, status]) =>
+      `<span class="summary-count" data-summary="${status}"><strong>${count}</strong>${label}
+        <i aria-hidden="true" style="--share:${100 * count / (total || 1)}%"></i></span>`).join('');
+    return;
+  }
   const ex = focus.extra || {};
-  const cells = [['状态', statusMeta(focus).name], ['序号', '#' + (focus.attention_index || 1)]];
+  const cells = [['更新', relTime(focus.updated_at)], ['看护', focus.watch_level && focus.watch_level !== 'off' ? focus.watch_level : '未启用']];
   if (ex.turn_status && ex.turn_status !== focus.status) cells.push(['轮次', TURN_NAMES[ex.turn_status] || ex.turn_status]);
   if (ex.queued_count != null) cells.push(['队列', String(ex.queued_count)]);
   if (ex.git_branch) cells.push(['分支', String(ex.git_branch)]);
@@ -4333,11 +5077,12 @@ function renderFleetPlot(inScope, focus) {
   const unitsHost = $('#plot-units');
   if (!dial || !unitsHost) return;
   const all = (state.overview && state.overview.sessions) || [];
-  const scope = new Set(inScope.map(s => s.uid));
+  const scope = new Set(inScope);
   const counts = { needs_attention: 0, autopilot: 0, ready_or_done: 0 };
   all.forEach(s => { counts[s.lane] = (counts[s.lane] || 0) + 1; });
   const groups = PLOT_LANES.map(l => ({ key: l.key, n: counts[l.key] || 0 }));
   const dialW = Math.round(dial.getBoundingClientRect().width) || 400;
+  const keyboardUnit = unitsHost.contains(document.activeElement) ? document.activeElement.dataset : null;
   const opt = plotGeometry(dialW);
   const plan = planRings(groups, opt);
   dial.style.setProperty('--core', (opt.core * 2) + 'px');
@@ -4360,14 +5105,19 @@ function renderFleetPlot(inScope, focus) {
       const s = list[cursor[ring.lane]++];
       if (!s) break;
       const a = i * 360 / ring.n;
-      const inScope = scope.has(s.uid);
-      const isCurrent = !!(focus && s.uid === focus.uid);
+      const inScope = scope.has(s);
+      const isCurrent = focus === s;
       if (isCurrent) focusPos = { a, r: ring.r, unit: ring.unit };
-      const label = (s.title || '未命名会话') + ' · ' + (STATUS_NAMES[s.status] || s.status) + (inScope ? '' : ' · 不在当前范围');
-      html += `<button type="button" class="plot-unit ${plotUnitClass(s)}${inScope ? '' : ' is-out'}${isCurrent ? ' is-current' : ''}" data-open="${esc(s.uid)}" style="--a:${a.toFixed(2)}deg;--r:${ring.r}px;--s:${ring.unit}px" title="${esc(label)}" aria-label="${esc(label)}"></button>`;
+      const label = sessionHeading(s) + ' · ' + (STATUS_NAMES[s.status] || s.status) + (inScope ? '' : ' · 不在当前范围');
+      html += `<button type="button" tabindex="-1" class="plot-unit ${plotUnitClass(s)}${inScope ? '' : ' is-out'}${isCurrent ? ' is-current' : ''}" data-open="${esc(s.uid)}" data-cwd="${esc(queuePath(s))}" data-lane="${ring.lane}" data-agent="${esc(s.provider)}" data-status="${esc(s.status)}" style="--a:${a.toFixed(2)}deg;--r:${ring.r.toFixed(2)}px;--s:${ring.unit.toFixed(2)}px" aria-label="${esc(label)}"></button>`;
     }
   });
+  unitsHost.classList.remove('previewing', 'single');
   unitsHost.innerHTML = html;
+  const previous = keyboardUnit && Array.from(unitsHost.children).find(u =>
+    u.dataset.open === keyboardUnit.open && u.dataset.cwd === keyboardUnit.cwd);
+  const entry = previous || $('.is-current', unitsHost) || $('.plot-unit:not(.is-out)', unitsHost) || unitsHost.firstElementChild;
+  if (entry) entry.tabIndex = 0;
 
   // 指针：从中心圆盘指向当前指令所在单元
   const needle = $('#plot-needle');
@@ -4384,61 +5134,46 @@ function renderFleetPlot(inScope, focus) {
     }
   }
 
-  // 环线与刻度：只有结构（外圈刻度、泳道分界环、四正辐条），没有假遥测
+  // 每个单元和其径向短线共用角度和半径。只为实际存在的泳道绘制分界。
+  const c = dialW / 2;
   const guides = $('#plot-guides');
-  if (guides) {
-    const c = dialW / 2;
-    const bezel = opt.maxR + Math.round(opt.pad * 0.4);
-    const pt = (r, deg) => {
-      const t = deg * Math.PI / 180;
-      return (c + r * Math.sin(t)).toFixed(1) + ' ' + (c - r * Math.cos(t)).toFixed(1);
-    };
-    let g = '';
-    // 泳道色带：每条泳道一条极淡的同心色带（由外向内叠画），三条航道一眼可分
-    const bandColor = { needs_attention: 'var(--warn)', autopilot: 'var(--info)', ready_or_done: 'var(--ok)' };
-    const bands = [];
-    plan.forEach(ring => {
-      const last = bands[bands.length - 1];
-      if (last && last.lane === ring.lane) last.r = ring.r; else bands.push({ lane: ring.lane, r: ring.r });
-    });
-    bands.slice().reverse().forEach(b => {
-      g += `<circle cx="${c}" cy="${c}" r="${(b.r + opt.spacing / 2).toFixed(1)}" style="fill:${bandColor[b.lane]};fill-opacity:.085"/>`;
-    });
-    g += `<circle cx="${c}" cy="${c}" r="${bezel}" fill="none" stroke="currentColor" stroke-opacity="0.18" stroke-width="1"/>`;
-    for (let d = 0; d < 360; d += 15) {
-      const long = d % 90 === 0;
-      g += `<line x1="${pt(bezel, d).split(' ')[0]}" y1="${pt(bezel, d).split(' ')[1]}" x2="${pt(bezel + (long ? opt.pad * 0.55 : opt.pad * 0.3), d).split(' ')[0]}" y2="${pt(bezel + (long ? opt.pad * 0.55 : opt.pad * 0.3), d).split(' ')[1]}" stroke="currentColor" stroke-opacity="${long ? 0.45 : 0.22}" stroke-width="1"/>`;
+  guides.setAttribute('viewBox', `0 0 ${dialW} ${dialW}`);
+  const circle = (r, color, opacity, width = 1) =>
+    `<circle r="${r}" stroke="${color}" stroke-width="${width}" opacity="${opacity}"/>`;
+  const laneColor = { needs_attention: 'var(--warn)', autopilot: 'var(--info)', ready_or_done: 'var(--ok)' };
+  let g = circle(c - 2, 'currentColor', .24) + circle(c - 6, 'currentColor', .12)
+    + circle(opt.core + 3, 'var(--signal)', .55) + circle(opt.core - 1, 'var(--signal)', .25);
+  plan.forEach(({r, lane, unit, n}, i) => {
+    const color = laneColor[lane];
+    const gap = unit * .64;
+    g += circle(r, color, lane === 'needs_attention' ? .085 : .04, unit * 1.3);
+    g += circle(r, color, lane === 'autopilot' ? .38 : .16);
+    if (i && lane !== plan[i - 1].lane) g += circle((r + plan[i - 1].r) / 2, color, .25);
+    if (i === plan.length - 1 || lane === 'needs_attention') {
+      const radius = r + gap;
+      const tick = Math.min(dialW * .012, (c - radius - 2));
+      for (let j = 0; j < n; j++) {
+        g += `<path transform="rotate(${j * 360 / n})" d="M0 -${radius}v-${tick}" stroke="${color}" opacity=".48"/>`;
+      }
     }
-    const bounds = [opt.first - opt.spacing / 2];
-    for (let i = 1; i < plan.length; i++) {
-      if (plan[i].lane !== plan[i - 1].lane) bounds.push(plan[i].r - opt.spacing / 2);
-    }
-    bounds.forEach(r => {
-      g += `<circle cx="${c}" cy="${c}" r="${r.toFixed(1)}" fill="none" stroke="currentColor" stroke-opacity="0.14" stroke-width="1"/>`;
-    });
-    [0, 90, 180, 270].forEach(d => {
-      const a = pt(opt.core + 4, d).split(' '), b = pt(bezel, d).split(' ');
-      g += `<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" stroke="currentColor" stroke-opacity="0.12" stroke-width="1"/>`;
-    });
-    guides.setAttribute('viewBox', `0 0 ${dialW} ${dialW}`);
-    guides.innerHTML = g;
-  }
+  });
+  guides.innerHTML = `<g transform="translate(${c} ${c})" fill="none">${g}</g>`;
 
   const wings = PLOT_WINGS.filter(w => all.some(s => w.providers.includes(s.provider))).length;
   const scopeEl = $('#plot-scope');
-  if (scopeEl) {
-    scopeEl.textContent = `全舰队 ${all.length} · ${wings} 支编队` + (inScope.length !== all.length ? ` · 当前范围 ${inScope.length}` : '');
-  }
-  [['#plot-attn', 'needs_attention'], ['#plot-auto', 'autopilot'], ['#plot-ready', 'ready_or_done']].forEach(([sel, key]) => {
-    const el = $(sel);
-    if (el) el.textContent = counts[key] || 0;
-  });
-  $$('[data-deck-lane]').forEach(btn => {
-    const key = btn.dataset.deckLane;
-    btn.classList.toggle('has-work', (counts[key] || 0) > 0);
-    btn.classList.toggle('is-selected', state.mobileLane === key);
-    btn.setAttribute('aria-pressed', state.mobileLane === key ? 'true' : 'false');
-  });
+  scopeEl.textContent = `全舰队 ${all.length} · ${wings} 支编队`;
+  $('#plot-attn').textContent = counts.needs_attention;
+  $('#plot-auto').textContent = counts.autopilot;
+  $('#plot-auto-projects').textContent = projectTotal(ordered.autopilot);
+  const idle = ordered.ready_or_done.filter(s => s.status === 'idle').length;
+  $('#plot-ready').textContent = counts.ready_or_done - idle;
+  $('#plot-idle').textContent = idle;
+  const caption = $('#plot-caption');
+  caption.dataset.rest = inScope.length < all.length
+    ? `当前范围 ${inScope.length} / ${all.length} · 其余已淡化`
+    : all.length ? '内圈优先 · 顺时针排列' : '暂无会话';
+  caption.textContent = caption.dataset.rest;
+  if (previous) previous.focus({ preventScroll: true });
 }
 
 // 编队数据表：每支 Agent 一行，数字全部来自真实会话；点行名 = 只看这支 Agent
@@ -4457,30 +5192,193 @@ function renderFleetGrid() {
     sum.total += r.total;
     PLOT_LANES.forEach(l => { sum[l.key] += r.c[l.key]; });
   });
+  const max = Math.max(1, ...rows.map(r => r.total));
+  const meter = row => `<span class="fg-meter" aria-hidden="true">${PLOT_LANES.map(l =>
+    `<i style="width:${100 * row.c[l.key] / max}%"></i>`).join('')}</span>`;
   const num = (v, cls) => `<span class="fg-num${cls ? ' ' + cls : ''}${v ? '' : ' is-zero'}">${v}</span>`;
   const cell = (c, key, cls) => num(c[key] || 0, c[key] ? cls : '');
-  host.innerHTML = `<div class="fleet-grid-head"><span>编队</span><span>总数</span><span>待拍板</span><span>推进</span><span>交付</span></div>`
-    + rows.map(r => `<button type="button" class="fleet-grid-row${state.agentFilter === r.key ? ' is-active' : ''}" data-plot-agent="${esc(r.key)}" title="${state.agentFilter === r.key ? '取消只看 ' + esc(r.name) : '只看 ' + esc(r.name)}"><span class="fg-name">${esc(r.name)}</span>${num(r.total, '')}${cell(r.c, 'needs_attention', 'fg-attn')}${cell(r.c, 'autopilot', 'fg-auto')}${cell(r.c, 'ready_or_done', '')}</button>`).join('')
-    + `<div class="fleet-grid-row is-total"><span class="fg-name">全舰队</span>${num(sum.total, '')}${cell(sum, 'needs_attention', 'fg-attn')}${cell(sum, 'autopilot', 'fg-auto')}${cell(sum, 'ready_or_done', '')}</div>`;
+  host.innerHTML = `<div class="fleet-grid-head"><span>舰队编成</span><span>总数</span><span>待拍板</span><span>推进</span><span>交付</span></div>`
+    + rows.map(r => `<button type="button" class="fleet-grid-row${state.agentFilter === r.key ? ' is-active' : ''}" data-plot-agent="${esc(r.key)}" title="${state.agentFilter === r.key ? '取消只看 ' + esc(r.name) : '只看 ' + esc(r.name)}"><span class="fg-name">${esc(r.name)}${meter(r)}</span>${num(r.total, '')}${cell(r.c, 'needs_attention', 'fg-attn')}${cell(r.c, 'autopilot', 'fg-auto')}${cell(r.c, 'ready_or_done', '')}</button>`).join('')
+    + `<div class="fleet-grid-row is-total"><span class="fg-name">合计</span>${num(sum.total, '')}${cell(sum, 'needs_attention', 'fg-attn')}${cell(sum, 'autopilot', 'fg-auto')}${cell(sum, 'ready_or_done', '')}</div>`;
 }
 
 // 最近动作：只读真实审计记录，演练动作如实标注，长指令压成一行
 function renderDeckLog() {
   const host = $('#deck-log');
   if (!host) return;
-  const list = ((state.overview && state.overview.audit_recent) || []).slice(0, 5);
+  const list = (state.overview.audit_recent || []).slice(0, 5);
   if (!list.length) { host.innerHTML = ''; return; }
-  const kinds = { send: '投递', broadcast: '群发', spawn: '派单' };
-  host.innerHTML = `<span class="deck-log-label">最近动作</span>` + list.map(a => {
+  const kinds = { send: '投递', broadcast: '群发', spawn: '派单', dispatch_existing: '派单' };
+  host.innerHTML = `<span class="deck-log-label">最近动作</span><div class="log-list">` + list.map(a => {
     const raw = String(a.message || '');
     const body = raw.replace(/^\[DRY-RUN\]\s*/, '');
-    const dry = /dry[- ]?run/i.test(raw);
-    const spawn = body.match(/^在\s*(\S+)\s*新建\s*(\S+)\s*任务/);
+    const dry = a.dry_run === true || /^\[DRY-RUN\]/i.test(raw) || /[（(]dry-run[）)]\s*$/i.test(raw);
+    const spawn = body.match(/^在\s*(.+?)\s*新建\s*(\S+)\s*任务/);
     const send = body.match(/^向\s*(.+?)\s*发送消息/);
-    const text = spawn ? `在 ${spawn[1].split('/').pop()} 新建 ${spawn[2]} 任务`
-      : send ? `向 ${send[1]} 发送消息`
-      : plainText(body).slice(0, 44);
-    return `<div class="deck-log-item"><span class="deck-log-kind">${esc(kinds[a.kind] || '动作')}</span><span class="deck-log-text" title="${esc(raw.slice(0, 200))}">${esc(text)}${dry ? '（演练）' : ''}</span><span class="deck-log-time">${esc(relTime(a.ts))}</span></div>`;
+    const text = spawn ? `${spawn[1].split('/').pop()} · ${PROVIDER_NAMES[spawn[2]] || spawn[2]}`
+      : send ? send[1] : plainText(body).replace(/[（(]dry-run[）)]$/i, '').replace(/^群发指令至\s*/, '').slice(0, 44);
+    return `<div class="deck-log-item"><span class="deck-log-kind">${esc(kinds[a.kind] || '动作')}</span><span class="deck-log-text" title="${esc(raw.slice(0, 200))}">${esc(text)}</span>${dry ? '<span class="log-dry">演练</span>' : ''}<span class="deck-log-time">${esc(relTime(a.ts))}</span></div>`;
+  }).join('') + '</div>';
+}
+
+// 按最后更新时间计数，每个会话只计一次。
+function activityChart(sessions) {
+  const now = state.overview.server_time || Date.now() / 1000;
+  const bins = Array(24).fill(0);
+  for (const s of sessions) {
+    const age = Math.floor((now - s.updated_at) / 3600);
+    if (age >= 0 && age < bins.length) bins[23 - age]++;
+  }
+  const peak = Math.max(1, ...bins);
+  const sum = bins.reduce((a, b) => a + b, 0);
+  return `<span class="plot-next-label">近 24 小时更新 <strong>${sum} 个会话</strong></span>
+    <div class="activity-chart" aria-label="按最后更新时间统计，每格一小时">${bins.map((n,i) =>
+      `<span title="${23-i} 至 ${24-i} 小时前 · ${n} 个会话"><i style="height:${100*n/peak}%"></i></span>`).join('')}</div>
+    <div class="activity-axis"><span>24 小时前</span><span>12 小时前</span><span>现在</span></div>`;
+}
+
+// 只用本次筛选留下的会话，不用侧栏里跨范围的 session_count。
+function projectTotal(list) {
+  const paths = new Set(list.map(queuePath));
+  paths.delete('');
+  return `${paths.size} 个项目`;
+}
+
+function queueGroups(lanes) {
+  const byPath = new Map();
+  for (const {key} of PLOT_LANES) {
+    for (const s of lanes[key]) {
+      const path = queuePath(s);
+      if (!byPath.has(path)) byPath.set(path, {path, needs_attention: [], autopilot: [], ready_or_done: [], updated: 0});
+      const group = byPath.get(path);
+      group[key].push(s);
+      group.updated = Math.max(group.updated, s.updated_at || 0);
+    }
+  }
+  const projects = [...byPath.values()];
+  // 同名项目的后缀按全舰队消歧，在「只看」和筛选前后保持同一个名字。
+  const paths = [...new Set(state.overview.sessions.map(queuePath))];
+  for (const group of projects) {
+    const parts = group.path.split('/');
+    let label = parts.pop();
+    while (parts.length && paths.some(path => path !== group.path && path.endsWith('/' + label))) {
+      label = parts.pop() + '/' + label;
+    }
+    group.label = label || group.path || '未指定目录';
+  }
+  return projects;
+}
+
+const newestFirst = (a, b) => (b.updated_at || 0) - (a.updated_at || 0) || a.uid.localeCompare(b.uid);
+
+function projectLabel(label) {
+  // 长目录名保留末尾的区分信息，例如带时间或编号的工作区。
+  const chars = Array.from(label);
+  const suffix = chars.length > 14 ? chars.splice(-6).join('') : '';
+  return `<b><span>${esc(chars.join(''))}</span>${suffix ? `<span>${esc(suffix)}</span>` : ''}</b>`;
+}
+
+function projectAgents(sessions) {
+  return [...new Set(sessions.map(s => PROVIDER_NAMES[s.provider] || s.provider))].join(' / ');
+}
+
+// 对照表与推进泳道共享同一批项目。条长只比较同一列中的会话数。
+function renderProjectSheet(projects, overviewOnly) {
+  const order = state.projectOrder;
+  const peak = {};
+  for (const {key} of PLOT_LANES) peak[key] = Math.max(0, ...projects.map(p => p[key].length));
+  const byValue = p => order === 'updated' ? p.updated : p[order].length;
+  const rows = projects.slice().sort((a, b) => byValue(b) - byValue(a) || b.updated - a.updated || a.path.localeCompare(b.path));
+  const unnamed = projects.some(p => !p.path);
+  $('#sheet-total').textContent = `${projects.filter(p => p.path).length} 个项目${unnamed ? ' + 未指定目录' : ''}`;
+  $$('.sheet-head [data-order]').forEach(btn => {
+    const key = btn.dataset.order;
+    btn.setAttribute('aria-pressed', key === order);
+    btn.title = key === 'updated' ? '按最近更新时间排序' : `按${btn.textContent}会话数降序 · 条长相对本列最多的 ${peak[key]} 个会话`;
+  });
+  $('#sheet-list').innerHTML = rows.map(group => {
+    const title = esc(group.path || group.label);
+    const agents = esc(projectAgents(PLOT_LANES.flatMap(l => group[l.key])));
+    const cells = PLOT_LANES.map(({key, name}) => {
+      const n = group[key].length;
+      return `<span class="sheet-cell ${key}${n ? '' : ' zero'}" aria-label="${name} ${n}"><i aria-hidden="true" style="--share:${100*n/(peak[key] || 1)}%"></i>${n}</span>`;
+    }).join('');
+    return `<button type="button" class="sheet-row sheet-grid" data-cruise-path="${esc(group.path)}" title="${overviewOnly ? '在全部项目中查看' : '查看项目队列'} · ${title}">
+      <span class="cruise-name">${FOLDER_SVG}${projectLabel(group.label)}</span>
+      <span class="sheet-agents" title="${agents}">${agents}</span>${cells}
+      <time>${esc(relTime(group.updated))}</time>${ARROW_SVG}
+    </button>`;
+  }).join('') || '<div class="empty-state">当前范围没有匹配的会话</div>';
+  $$('.sheet-row').forEach((row, i) => {
+    row.onclick = () => {
+      const g = rows[i];
+      state.mobileLane = g.autopilot.length ? 'autopilot' : g.needs_attention.length ? 'needs_attention' : 'ready_or_done';
+      if (overviewOnly) switchView('all', g.path, true);
+      else focusQueueProject(g.path);
+    };
+  });
+}
+
+// 关注项在本机没有对应会话时，只允许查看项目汇总或主动进入全部视图。
+function projectIndex(projects, lane) {
+  const groups = projects.filter(p => p[lane].length).sort((a,b) =>
+    b[lane].length - a[lane].length || newestFirst(a[lane][0], b[lane][0]));
+  if (!groups.length) return '<div class="empty-state">此泳道暂无会话</div>';
+  return groups.map(g => `<button type="button" class="project-jump" data-project-jump="${esc(g.path)}" data-lane="${lane}" title="在全部项目中查看 · ${esc(g.path || g.label)}">
+      ${FOLDER_SVG}<span>${esc(g.label)}</span><time>${esc(relTime(g[lane][0].updated_at))}</time><strong>${g[lane].length}</strong>${ARROW_SVG}
+    </button>`).join('');
+}
+
+// 项目排序独立于组内顺序，仅读取当前筛选中的推进时间。
+function cruisingProjects(projects) {
+  const groups = projects.filter(p => p.autopilot.length);
+  const byCount = state.cruiseOrder === 'count';
+  for (const g of groups) {
+    g.autoUpdated = Math.max(...g.autopilot.map(s => s.updated_at || 0));
+    g.autopilot.sort((a, b) => Number(b.status === 'running') - Number(a.status === 'running') || newestFirst(a,b));
+  }
+  return groups.sort((a,b) => (byCount && b.autopilot.length - a.autopilot.length) ||
+    b.autoUpdated - a.autoUpdated || b.autopilot.length - a.autopilot.length || a.path.localeCompare(b.path));
+}
+
+function renderCruiseGroups(groups, overviewOnly) {
+  const byCount = state.cruiseOrder === 'count';
+  $('#cruise-columns').classList.toggle('hidden', !groups.length);
+  $('#cruise-order').classList.toggle('hidden', groups.length < 2);
+  $('#cruise-order span').textContent = byCount ? '推进最多' : '最近更新';
+  $('#cruise-order').title = byCount ? '切换为最近更新优先' : '切换为推进会话最多优先';
+  $('#cruise-action-label').textContent = overviewOnly ? '查看' : '筛选';
+  if (!groups.length) return '<div class="empty-state">当前范围没有自动推进的会话</div>';
+
+  return groups.map(g => {
+    const path = esc(g.path);
+    const single = groups.length === 1;
+    const open = !overviewOnly && (state.queueParent?.open ?? state.cruiseOpen.get(g.path) ?? single);
+    const counts = PLOT_LANES.map(({key, name}) =>
+      `<span class="cruise-num ${key}${g[key].length ? '' : ' zero'}" aria-label="${name} ${g[key].length}">${g[key].length}</span>`).join('');
+    const agents = projectAgents(g.autopilot);
+    const running = g.autopilot.filter(s => s.status === 'running').length;
+    const summary = `<span class="cruise-glance">
+        <span class="cruise-agents" title="${esc(agents)}">${esc(agents)}</span>
+        <span class="cruise-running${running ? '' : ' is-quiet'}">运行 ${running}</span>
+        <time>${esc(relTime(g.autoUpdated))}</time>
+      </span>`;
+    const title = esc(g.path || g.label);
+    const name = `<span class="cruise-name">${overviewOnly ? FOLDER_SVG : '<i aria-hidden="true"></i>'}${projectLabel(g.label)}</span>`;
+    if (overviewOnly) {
+      return `<button type="button" class="cruise-index" data-cruise-path="${path}" data-project-jump="${path}" data-lane="autopilot" title="在全部项目中查看 · ${title}">
+        ${name}${counts}${ARROW_SVG}${summary}</button>`;
+    }
+    const focused = state.queueParent !== null;
+    return `<section class="cruise-group" aria-label="${title}">
+      <div class="cruise-head" data-cruise-path="${path}">
+        <button type="button" class="cruise-toggle" aria-expanded="${open}" title="${title}">
+          ${name}${counts}${summary}
+        </button>
+        <button type="button" class="cruise-filter" aria-label="${focused ? '返回原队列' : '只看项目 ' + title}" title="${focused ? '返回原队列' : '三条泳道只看 ' + title}">${focused ? '返回' : '只看'}</button>
+      </div>
+      <div class="cruise-sessions${open ? '' : ' hidden'}">${g.autopilot.map(renderCruiseCard).join('')}</div>
+    </section>`;
   }).join('');
 }
 
@@ -4488,18 +5386,12 @@ function renderCards(list, laneKey) {
   if (!list.length) {
     const hints = {
       needs_attention: '没有等你拍板的事，可以松口气',
-      autopilot: '现在没有正在巡航的会话',
       ready_or_done: '没有待验收的会话',
     };
     const hint = hints[laneKey] || '该泳道暂无会话';
-    const followedAny = ((state.overview && state.overview.sessions) || []).some(isSessionFollowed);
-    if (state.viewMode === 'followed' && !followedAny && !state.projectFilter && !state.subFilter && !state.followedSessionsOnly) {
-      return `<div class="empty-state">还没有关注任何项目或会话<br><button type="button" class="btn btn-sm js-open-follow" data-tab-target="projects" style="margin-top:10px">+ 选择关注项目 / 会话</button></div>`;
-    }
     return `<div class="empty-state">${hint}</div>`;
   }
   if (laneKey === 'needs_attention') return list.map(renderDecisionCard).join('');
-  if (laneKey === 'autopilot') return list.map(renderCruiseCard).join('');
   return list.map(renderDeliverableCard).join('');
 }
 
@@ -4537,9 +5429,9 @@ function renderDecisionCard(s) {
     ? '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.7L2.6 17a2 2 0 0 0 1.7 3h15.4a2 2 0 0 0 1.7-3L13.7 3.7a2 2 0 0 0-3.4 0z"/></svg>'
     : '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a4 4 0 0 1-4 4H8l-5 3V7a4 4 0 0 1 4-4h10a4 4 0 0 1 4 4z"/><path d="M8 9h8M8 13h5"/></svg>';
   const isCommand = !!state.commandUid && s.uid === state.commandUid;
-  return `<article class="session-card dc-card ${failed ? 'is-failed' : ''} ${isCommand ? 'is-command' : ''}" data-uid="${esc(s.uid)}" data-testid="session-card">
+  return `<article class="session-card dc-card ${failed ? 'is-failed' : ''} ${isCommand ? 'is-command' : ''}" data-uid="${esc(s.uid)}" data-cwd="${esc(queuePath(s))}" data-testid="session-card">
     ${sessionHead(s, true, isCommand ? '<span class="sc-cmd-tag">当前指令</span>' : '')}
-    <h4 class="sc-title" title="${esc(s.title || '')}">${esc(s.title || '未命名会话')}</h4>
+    <h4 class="sc-title" title="${esc(s.title || '')}">${esc(sessionHeading(s))}</h4>
     ${sessionMeta(s)}
     <div class="dc-brief ${failed ? 'is-failed' : ''}">
       <div class="dc-brief-label">${briefIcon}${esc(brief.label)}</div>
@@ -4556,28 +5448,17 @@ function renderDecisionCard(s) {
 }
 
 function renderCruiseCard(s) {
-  const isRunning = s.status === 'running';
-  const msg = plainText(deckPlain(s.last_agent_message)).slice(0, 220) || plainText(deckPlain(s.last_user_message)).slice(0, 220) || '等待 Agent 下一步输出…';
-  const model = (s.extra && s.extra.model) ? String(s.extra.model) : '';
-  const queued = (s.extra && s.extra.queued_count) ? Number(s.extra.queued_count) : 0;
-  const st = statusMeta(s);
-  const exec = isRunning
-    ? `<span class="cr-exec"><span class="cr-bars" aria-hidden="true"><i></i><i></i><i></i></span>正在执行${queued > 0 ? `<span class="cr-queued">· 队列 ${queued}</span>` : ''}</span>`
-    : `<span class="cr-exec is-idle"><span class="cr-bars is-idle" aria-hidden="true"><i></i><i></i><i></i></span>${esc(st.name)} · 待跟进</span>`;
-  return `<article class="session-card cr-card" data-uid="${esc(s.uid)}" data-testid="session-card">
-    ${sessionHead(s, false)}
-    <h4 class="sc-title" title="${esc(s.title || '')}">${esc(s.title || '未命名会话')}</h4>
-    ${sessionMeta(s)}
-    <div class="cr-live">
-      <span class="cr-live-rule" aria-hidden="true"></span>
-      <div class="cr-live-body">
-        <div class="cr-live-label">最新动态</div>
-        <p class="cr-live-text" title="${esc(msg)}">${esc(msg)}</p>
-      </div>
-    </div>
+  const output = plainText(deckPlain(s.last_agent_message));
+  const msg = (output || plainText(deckPlain(s.last_user_message))).slice(0, 220);
+  const extra = s.extra || {};
+  const meta = [extra.git_branch, extra.model, extra.queued_count > 0 ? `排队 ${extra.queued_count}` : ''].filter(Boolean).join(' · ');
+  const time = `<time class="cr-time">${esc(relTime(s.updated_at))}</time>`;
+  return `<article class="session-card cr-card" data-uid="${esc(s.uid)}" data-cwd="${esc(queuePath(s))}" data-testid="session-card">
+    ${sessionHead(s, false, time)}
+    <h4 class="sc-title" title="${esc(s.title)}">${esc(sessionHeading(s))}</h4>
+    ${msg ? `<p class="cr-live-text" title="${esc(msg)}"><span>${output ? '最新' : '任务'}</span>${esc(msg)}</p>` : ''}
     <div class="cr-foot">
-      ${exec}
-      ${model ? `<span class="cr-model" title="模型 ${esc(model)}">${esc(model)}</span>` : ''}
+      <span class="cr-meta" title="${esc(meta)}">${esc(meta)}</span>
       <span class="cr-foot-right">
         <button type="button" class="sc-link btn-playtest" data-playtest="${esc(s.uid)}" title="生成试玩验收提示词">试玩提审</button>
         <button type="button" class="sc-link btn-detail" data-open="${esc(s.uid)}">详情</button>
@@ -4596,7 +5477,7 @@ function renderDeliverableCard(s) {
     ? `<span class="dv-vtag ${vr.passed ? 'pass' : 'fail'}" title="包校验 ${vr.passed ? '通过' : '未通过'} · ${vr.errors || 0} errors, ${vr.warnings || 0} warnings">${vr.passed ? '校验通过' : `校验未过 · ${vr.errors || 0}`}</span>`
     : '';
   const uid = esc(s.uid);
-  return `<article class="session-card dv-card ${failed ? 'is-failed' : ''}" data-uid="${uid}" data-testid="session-card">
+  return `<article class="session-card dv-card ${failed ? 'is-failed' : ''}" data-uid="${uid}" data-cwd="${esc(queuePath(s))}" data-testid="session-card">
     <span class="dv-state ${stCls}" aria-hidden="true">${failed ? CROSS_SVG : (s.status === 'completed' ? CHECK_SVG : DOT_SVG)}</span>
     <div class="dv-body">
       <div class="dv-title-row">
@@ -4667,73 +5548,121 @@ function bindBoardEvents() {
       toast(isF ? '已取消单独关注该会话' : '已加入单独关注会话（首页关注视图可见）', 'ok');
     };
   });
-  $$('.js-open-follow', board).forEach(b => {
-    b.onclick = () => openFollowPicker(b.dataset.tabTarget || 'projects');
+  $$('.cruise-toggle', board).forEach(btn => {
+    btn.onclick = () => {
+      const group = btn.closest('.cruise-group');
+      const path = btn.parentElement.dataset.cruisePath;
+      const open = btn.getAttribute('aria-expanded') !== 'true';
+      // 收起吸顶的长列表前先回到组首，避免原滚动偏移把项目移出视口。
+      if (!open && group.getBoundingClientRect().top < btn.getBoundingClientRect().top) {
+        group.scrollIntoView({block:'start'});
+      }
+      if (state.queueParent) state.queueParent.open = open;
+      else state.cruiseOpen.set(path, open);
+      btn.setAttribute('aria-expanded', String(open));
+      $('.cruise-sessions', group).classList.toggle('hidden', !open);
+      if (open) group.scrollIntoView({block:'nearest'});
+    };
+  });
+  $$('.cruise-filter', board).forEach(btn => {
+    btn.onclick = () => focusQueueProject(btn.parentElement.dataset.cruisePath);
+  });
+  $$('[data-project-jump]', board).forEach(b => {
+    b.onclick = () => {
+      state.mobileLane = b.dataset.lane;
+      switchView('all', b.dataset.projectJump, true);
+    };
   });
 }
 
-function buildTicks(list, maxCount, currentUid = '') {
-  const shown = list.slice(0, maxCount);
-  let html = shown.map(s => `<i class="${currentUid && s.uid === currentUid ? 'is-current' : ''}" title="${esc(s.title || '未命名会话')}"></i>`).join('');
-  if (list.length > maxCount) html += `<span class="fleet-more">+${list.length - maxCount}</span>`;
-  return html;
+// 临时精确到一条项目记录，保留 Agent、搜索、子目录和单独关注范围。
+function focusQueueProject(path) {
+  const back = state.queueParent;
+  const columns = $$('.lane-cards, #sheet-list', $('#board'));
+  const target = back ? state.projectFilter : path;
+  state.queueParent = back ? null : { path: state.projectFilter, open: true, scroll: columns.map(c => c.scrollTop), top: window.scrollY };
+  state.projectFilter = back ? back.path : path;
+  renderAll();
+  columns.forEach((col,i) => { col.scrollTop = back?.scroll?.[i] || 0; });
+  if (back?.top != null && window.innerWidth <= 900) window.scrollTo(0,back.top);
+  const row = $$('[data-cruise-path]').find(el => el.dataset.cruisePath === target && el.getClientRects().length);
+  const control = row?.matches('button') ? row : row?.querySelector('.cruise-filter');
+  (control || $('#btn-return-queue'))?.focus({preventScroll:true});
 }
 
-function renderCommandDeck(filtered, lanes) {
-  const attn = lanes.needs_attention || [];
-  const focus = attn[0] || null;
+function renderCommandDeck(filtered, lanes, overviewOnly, cruising) {
+  const attn = lanes.needs_attention;
+  const focus = state.commandUid ? attn[0] : null;
+  const latest = filtered[0];
   const deck = $('#command-deck');
   const focusBtn = $('#command-focus-main');
   const primary = $('#deck-primary-action');
   const detail = $('#deck-detail-action');
   const verify = $('#deck-verify-action');
   const failed = !!(focus && focus.status === 'failed');
-  const brief = focus ? decisionExcerpt(focus) : null;
   const diagnoseMsg = '刚才执行中断了，请先简要说明中断原因，然后从断点继续完成当前任务。';
   const recommendMsg = '按你推荐的方案继续，直接推进执行。';
 
   deck.classList.toggle('has-command', !!focus);
   deck.classList.toggle('is-failed', failed);
   deck.classList.toggle('is-waiting', !!focus && !failed);
-  state.commandUid = focus ? focus.uid : '';
+  deck.classList.toggle('is-overview', overviewOnly);
   focusBtn.disabled = !focus;
-  focusBtn.dataset.uid = focus ? focus.uid : '';
-  $('#deck-command-index').textContent = focus ? String(focus.attention_index || 1).padStart(2, '0') : '--';
-  $('#deck-command-state').textContent = focus ? statusMeta(focus).name : (filtered.length ? '待命' : '无会话');
-  $('#command-focus-title').textContent = focus ? focus.title || '未命名会话' : (filtered.length ? '所有链路无需人工介入' : '当前筛选下没有会话');
-  const focusModel = (focus && focus.extra && focus.extra.model) ? String(focus.extra.model) : '';
+  focusBtn.dataset.uid = state.commandUid;
+  const f = followsData();
+  const unmatched = f.sessions.length ? '本机暂无匹配关注列表的会话'
+    : f.projects.length ? `关注的 ${f.projects.length} 个项目在本机暂无会话` : '尚未关注项目或会话';
+  const fleetWide = overviewOnly && filtered.length === state.overview.sessions.length;
+  $('#focus-label').textContent = focus ? '当前指令' : fleetWide ? '全舰队概览' : '当前范围';
+  $('#deck-command-index').textContent = focus ? '#' + String(focus.attention_index).padStart(2, '0') : filtered.length;
+  $('#deck-command-state').textContent = focus ? statusMeta(focus).name : fleetWide ? '全舰队' : filtered.length ? (overviewOnly ? '当前范围' : '待命') : '无匹配';
+  focusBtn.title = focus ? focus.title || '未命名会话' : '';
+  const title = $('#command-focus-title');
+  title.textContent = focus ? sessionHeading(focus) : filtered.length ? '暂无待拍板事项' : '暂无匹配会话';
+  if (!focus && attn.length) title.innerHTML = `<strong>${attn.length}</strong> 项等待拍板`;
+  const model = focus && focus.extra && focus.extra.model;
   $('#command-focus-meta').textContent = focus
-    ? `${PROVIDER_NAMES[focus.provider] || focus.provider}${focusModel ? ' · ' + focusModel : ''} · ${shortCwd(focus.cwd)} · ${relTime(focus.updated_at)}`
-    : (filtered.length ? '当前无需拍板，可查看下方巡航或交付队列' : '可调整项目或 Agent 筛选');
-  const hintEl = $('#command-focus-hint');
-  if (hintEl) {
-    hintEl.textContent = focus
-      ? (failed ? '待处理 · 执行中断' : (focus.status === 'needs_choice' ? '待处理 · 等待选择' : (focus.status === 'needs_confirm' ? '待处理 · 等待确认' : '待处理')))
-      : '无待办';
-  }
-  const deckBrief = focus ? deckExcerpt(focus) : null;
-  $('#deck-brief-label').textContent = deckBrief ? deckBrief.label : '当前状态';
-  $('#deck-brief-text').textContent = deckBrief ? deckBrief.text : (filtered.length ? '没有等待人工处理的指令。' : '当前范围内没有可显示的会话。');
-  $('#deck-brief-text').title = focus ? String(focus.last_agent_message || deckBrief.text) : '';
-  renderReadouts(focus);
+    ? [PROVIDER_NAMES[focus.provider] || focus.provider, model, shortCwd(focus.cwd)].filter(Boolean).join(' · ')
+    : overviewOnly ? unmatched : latest ? `最近更新 · ${shortCwd(latest.cwd)} · ${relTime(latest.updated_at)}` : '可调整项目或编队筛选';
+  $('#command-focus-hint').textContent = focus
+    ? `#${String(focus.attention_index).padStart(2,'0')} · ${statusMeta(focus).name}`
+    : overviewOnly ? '关注范围为空' : filtered.length ? '待命' : '';
+  const brief = focus && deckExcerpt(focus);
+  $('#deck-brief-label').textContent = brief ? brief.label : '';
+  $('#deck-brief-text').textContent = brief ? brief.text : '';
+  $('#deck-brief-text').title = focus ? String(focus.last_agent_message || brief.text) : '';
+  renderReadouts(focus, lanes);
 
+  // 只读预览排在当前指令之后。待命时继续显示正在推进或最近更新的会话。
   const nextEl = $('#deck-next');
-  if (nextEl) {
-    const next = attn.slice(1, 5);
-    nextEl.innerHTML = next.length
-      ? `<span class="plot-next-label">接下来待处理</span>` + next.map(s =>
-        `<button type="button" class="plot-next-item" data-open="${esc(s.uid)}" title="${esc((s.title || '未命名会话') + ' · ' + (STATUS_NAMES[s.status] || s.status))}"><span class="plot-next-idx">#${esc(String(s.attention_index || '').padStart(2, '0'))}</span><span class="plot-next-title">${esc(s.title || '未命名会话')}</span><span class="plot-next-meta">${esc(PROVIDER_NAMES[s.provider] || s.provider)} · ${esc(relTime(s.updated_at))}</span></button>`
-      ).join('')
-      : '';
-  }
+  const pending = attn.slice(1, 5);
+  // 没有后续待办时，每个推进项目只占一行，点开仍进入原会话详情。
+  const byProject = !pending.length && cruising.length > 1;
+  const next = pending.length ? pending : byProject ? cruising.slice(0,4).map(g => g.autopilot[0])
+    : [...lanes.autopilot, ...lanes.ready_or_done].slice(0, 4);
+  const nextLabel = pending.length ? '接下来待处理' : byProject ? '各项目推进动态' : '推进与交付';
+  nextEl.setAttribute('aria-label', overviewOnly || !next.length ? '最近更新' : nextLabel);
+  nextEl.innerHTML = overviewOnly || !next.length ? activityChart(filtered)
+    : `<span class="plot-next-label">${nextLabel}</span>` + next.map((s,i) => {
+      const label = (byProject ? cruising[i].label + ' · ' : '') + sessionHeading(s);
+      const idx = s.attention_index ? '#' + String(s.attention_index).padStart(2,'0') : statusMeta(s).name;
+      return `<button type="button" class="plot-next-item ${plotUnitClass(s)}" data-cwd="${esc(queuePath(s))}" data-open="${esc(s.uid)}" title="${esc(label + ' · ' + statusMeta(s).name)}"><span class="plot-next-idx">${esc(idx)}</span><span class="plot-next-title">${esc(label)}</span><span class="plot-next-meta">${esc(PROVIDER_NAMES[s.provider] || s.provider)}</span></button>`;
+    }).join('');
 
+  // 导航与投递使用不同节点，重新渲染后点击的含义不会改变。
+  const navigate = $('#deck-navigate');
+  navigate.disabled = !!focus;
+  navigate.dataset.open = !focus && !overviewOnly && latest ? latest.uid : '';
+  navigate.textContent = navigate.dataset.open ? '查看最近会话' : '查看全部项目';
+  $('#action-label').textContent = focus ? '指令操作' : '舰队操作';
   [primary, detail, verify].forEach(btn => {
     btn.disabled = !focus;
-    btn.dataset.uid = focus ? focus.uid : '';
+    btn.dataset.uid = state.commandUid;
   });
   primary.classList.toggle('is-danger', failed);
-  primary.textContent = focus ? (failed ? '诊断并断点续跑' : '按推荐方案继续') : '等待新指令';
-  primary.dataset.deckSend = focus ? (failed ? diagnoseMsg : recommendMsg) : '';
+  primary.textContent = failed ? '诊断并断点续跑' : '按推荐方案继续';
+  if (focus) primary.dataset.deckSend = failed ? diagnoseMsg : recommendMsg;
+  else delete primary.dataset.deckSend;
   $('#deck-choice-actions').innerHTML = focus && !failed
     ? (focus.choice_options || []).slice(0, 4).map(o => {
         const raw = plainText(o.label);
@@ -4747,29 +5676,66 @@ function renderCommandDeck(filtered, lanes) {
   if (totalBus) totalBus.textContent = filtered.length;
   $('#deck-running').textContent = filtered.filter(s => s.status === 'running').length;
   $('#deck-watched').textContent = filtered.filter(s => (s.watch_level || 'off') !== 'off').length;
-  renderFleetPlot(filtered, focus);
   renderFleetGrid();
   renderDeckLog();
+  renderFleetPlot(filtered, focus);
 }
 
 function renderBoard() {
   const ov = state.overview;
   if (!ov) return;
-  const filtered = (ov.sessions || []).filter(s => {
+  let filtered = (ov.sessions || []).filter(s => {
     if (state.followedSessionsOnly) return (followsData().sessions || []).includes(s.uid) && matchesAgent(s) && matchesProject(s);
     if (state.viewMode === 'followed' && !isSessionFollowed(s)) return false;
     return matchesAgent(s) && matchesProject(s);
   });
+  const overviewOnly = state.viewMode === 'followed' && !state.followedSessionsOnly && !state.projectFilter &&
+    !state.subFilter && !state.search && !ov.sessions.some(isSessionFollowed) && ov.sessions.length > 0;
+  if (overviewOnly) filtered = ov.sessions.filter(matchesAgent);
+  const compare = state.compareProjects && state.queueParent === null;
+  $('#board-title').textContent = compare ? '项目对照' : overviewOnly ? '全舰队项目' : '任务队列';
   const lanes = { needs_attention: [], autopilot: [], ready_or_done: [] };
   for (const s of filtered) {
     (lanes[s.lane] || lanes.ready_or_done).push(s);
   }
   // 主控台与拍板泳道一律按真实 attention_index 升序，保证首条就是最高优先级
   lanes.needs_attention.sort((a, b) => (a.attention_index || 9999) - (b.attention_index || 9999));
-  renderCommandDeck(filtered, lanes);
-  const caps = { needs_attention: 10, autopilot: 10, ready_or_done: 5 };
-  for (const key of ['needs_attention', 'autopilot', 'ready_or_done']) {
+  // 先设置指令标记，待队列 DOM 就绪后再恢复圆盘的键盘焦点和关联高亮。
+  state.commandUid = overviewOnly ? '' : lanes.needs_attention[0]?.uid || '';
+  const projects = queueGroups(lanes);
+  const cruising = cruisingProjects(projects);
+  const countsByPath = new Map(cruising.map(p => [p.path, p.autopilot.length]));
+  $$('#project-tree .project-item[data-path]').forEach(row => {
+    const path = row.dataset.path;
+    if (!path) return;
+    const count = countsByPath.get(projectPath(path));
+    row.classList.toggle('is-cruising', !!count);
+    row.title = count ? `${path} · 当前范围有 ${count} 个会话自动推进中` : path;
+  });
+  const current = document.activeElement;
+  const activeRow = current.closest('[data-cruise-path]');
+  $('.board-wrap').classList.toggle('comparing', compare);
+  $('#btn-project-compare').classList.toggle('hidden', !!state.queueParent || (!compare && projects.length < 2));
+  $('#btn-project-compare').setAttribute('aria-pressed', compare);
+  $('#btn-project-compare span').textContent = compare ? '返回队列' : '项目对照';
+  $('#project-sheet').classList.toggle('hidden', !compare);
+  if (compare) renderProjectSheet(projects, overviewOnly);
+  else $('#sheet-list').replaceChildren();
+  const caps = { needs_attention: 10, ready_or_done: 5 };
+  for (const {key} of PLOT_LANES) {
     const full = lanes[key];
+    if (compare) {
+      $('#lane-' + key).replaceChildren();
+      continue;
+    }
+    if (key === 'autopilot') {
+      $('#lane-autopilot').innerHTML = renderCruiseGroups(cruising, overviewOnly);
+      continue;
+    }
+    if (overviewOnly) {
+      $('#lane-' + key).innerHTML = projectIndex(projects, key);
+      continue;
+    }
     const expanded = !!state.laneExpanded[key];
     const visible = expanded ? full : full.slice(0, caps[key]);
     let html = renderCards(visible, key);
@@ -4786,12 +5752,13 @@ function renderBoard() {
   $('#m-cnt-auto').textContent = lanes.autopilot.length;
   $('#m-cnt-done').textContent = lanes.ready_or_done.length;
 
-  [['lane-rail-needs_attention', lanes.needs_attention], ['lane-rail-autopilot', lanes.autopilot], ['lane-rail-ready_or_done', lanes.ready_or_done]].forEach(([id, list]) => {
-    const el = document.getElementById(id);
-    if (el) el.innerHTML = buildTicks(list, 22);
-  });
-
   $$('.lane-column', $('#board')).forEach(col => {
+    const list = lanes[col.dataset.lane];
+    const projectsEl = $('.lane-projects', col);
+    projectsEl.textContent = projectTotal(list);
+    if (col.dataset.lane === 'autopilot') $('.mobile-projects', col).textContent = projectsEl.textContent;
+    const unknown = list.filter(s => !s.cwd).length;
+    projectsEl.title = unknown ? `另有 ${unknown} 个会话未指定目录` : '当前范围的项目数';
     col.classList.toggle('mobile-active', col.dataset.lane === state.mobileLane);
   });
   $$('.m-lane-btn', $('#mobile-lane-tabs')).forEach(btn => {
@@ -4800,17 +5767,31 @@ function renderBoard() {
 
   // Filter bar description
   const parts = [];
-  if (state.followedSessionsOnly) parts.push('单独关注的会话');
+  if (overviewOnly) parts.push('选择项目进入全部视图');
+  else if (state.queueParent !== null) parts.push('只看 ' + (projects[0]?.label || shortCwd(state.projectFilter)));
+  else if (state.followedSessionsOnly) parts.push('单独关注的会话');
   else if (state.projectFilter) parts.push(state.subFilter || state.projectFilter);
-  else parts.push(state.viewMode === 'followed' ? '关注视图（仅显示已关注项目/会话）' : '全部项目');
+  else parts.push(state.viewMode === 'followed' ? '关注视图' : '全部项目');
   parts.push(state.agentFilter === 'all' ? '全部 Agent' : (state.agentFilter === 'qoder' ? 'Qoder / CN' : PROVIDER_NAMES[state.agentFilter]));
-  $('#filter-desc').textContent = parts.join(' · ') + `（${filtered.length} 个会话）`;
-  $('#filter-chips').innerHTML = (state.projectFilter || state.followedSessionsOnly || state.agentFilter !== 'all' || state.search)
-    ? `<button class="btn btn-sm" id="btn-clear-filter">清除筛选</button>` : '';
+  if (state.search) parts.push('搜索「' + state.search + '」');
+  $('#filter-desc').textContent = parts.join(' · ');
+  $('#filter-desc').title = state.queueParent && state.projectFilter
+    ? `${state.projectFilter} · ${parts.join(' · ')}` : parts.join(' · ');
+  $('#filter-chips').innerHTML = state.queueParent !== null
+    ? `<button class="btn btn-sm" id="btn-return-queue">${state.compareProjects ? '返回对照' : '返回队列'}</button>`
+    : (state.projectFilter || state.followedSessionsOnly || state.agentFilter !== 'all' || state.search)
+      ? '<button class="btn btn-sm" id="btn-clear-filter">清除筛选</button>' : '';
+  if ($('#btn-return-queue')) $('#btn-return-queue').onclick = () => focusQueueProject();
   const cf = $('#btn-clear-filter');
   if (cf) cf.onclick = () => { state.projectFilter = ''; state.subFilter = ''; state.followedSessionsOnly = false; state.agentFilter = 'all'; state.search = ''; $('#project-search').value = ''; renderAll(); };
 
+  renderCommandDeck(filtered, lanes, overviewOnly, cruising);
   bindBoardEvents();
+  if (activeRow) {
+    const row = $$('[data-cruise-path]').find(el => el.dataset.cruisePath === activeRow.dataset.cruisePath);
+    const target = row?.matches('button') ? row : row?.querySelector(current.matches('.cruise-filter') ? '.cruise-filter' : '.cruise-toggle');
+    target?.focus({preventScroll:true});
+  }
 }
 
 function renderAll() {
@@ -4992,7 +5973,9 @@ function closeModal(id) { $('#' + id).classList.remove('open'); }
 function fillDispatchCwdOptions(selectedPath = '') {
   const sel = $('#dispatch-cwd-select');
   const projects = state.overview ? state.overview.projects || [] : [];
-  const current = selectedPath || $('#dispatch-cwd-input').value || (projects[0] ? projects[0].path : '');
+  // 同步过来的关注目录可能只在另一台机器上存在。保留可选项，避免在打开时自动请求失效目录。
+  const initial = projects.find(p => !p.followed || p.providers.length || p.session_count);
+  const current = selectedPath || $('#dispatch-cwd-input').value || (initial ? initial.path : '');
   sel.innerHTML = projects.map(p => `<option value="${esc(p.path)}" ${p.path === current ? 'selected' : ''}>${esc(p.name)} — ${esc(p.path)}</option>`).join('');
   if (current) {
     $('#dispatch-cwd-input').value = current;
@@ -5514,7 +6497,127 @@ function connectSSE() {
   });
 }
 
+function switchView(view, project = '', exact = false) {
+  if (!exact) state.compareProjects = false;
+  state.queueParent = exact ? { path: '', open: true } : null;
+  state.viewMode = view;
+  localStorage.setItem('helm_view_mode', view);
+  state.projectFilter = project;
+  state.subFilter = '';
+  state.followedSessionsOnly = false;
+  closeMobileSidebar();
+  renderAll();
+}
+
+// 只改变可视强调。悬停或键盘浏览不改筛选、指令目标和队列次序。
+function bindPlotPreview() {
+  const root = $('.board-wrap');
+  const units = $('#plot-units');
+  const caption = $('#plot-caption');
+  // 圆盘作为一个 Tab 停靠点，避免逐个跳过整支舰队才能访问操作键。
+  units.addEventListener('keydown', e => {
+    const current = e.target;
+    if (!current.matches('.plot-unit')) return;
+    let target;
+    switch (e.key) {
+      case 'Home': target = units.firstElementChild; break;
+      case 'End': target = units.lastElementChild; break;
+      case 'ArrowUp': case 'ArrowLeft': target = current.previousElementSibling || units.lastElementChild; break;
+      case 'ArrowDown': case 'ArrowRight': target = current.nextElementSibling || units.firstElementChild; break;
+      default: return;
+    }
+    e.preventDefault();
+    target.focus({ preventScroll: true });
+  });
+  units.addEventListener('focusin', e => {
+    const prev = $('[tabindex="0"]', units);
+    if (prev) prev.tabIndex = -1;
+    e.target.tabIndex = 0;
+  });
+  const match = '.plot-unit, .session-card, .plot-next-item, [data-plot-agent], [data-deck-lane], .project-jump, [data-cruise-path], #command-focus-main';
+  const item = node => node instanceof Element ? node.closest(match) : null;
+  function preview(el) {
+    $$('.is-linked', root).forEach(n => n.classList.remove('is-linked'));
+    units.classList.toggle('previewing', !!el);
+    caption.textContent = caption.dataset.rest || '';
+    units.classList.remove('single');
+    if (!el) return;
+    const {uid, open, plotAgent, deckLane, plotStatus, projectJump, lane, cruisePath, cwd} = el.dataset;
+    const session = state.overview.sessions.find(s => s.uid === (uid || open) && (cwd === undefined || queuePath(s) === cwd));
+    const wing = PLOT_WINGS.find(w => w.key === plotAgent);
+    const project = cruisePath ?? projectJump;
+    let count = 0;
+    for (const unit of units.children) {
+      const d = unit.dataset;
+      const hit = session ? d.open === session.uid && d.cwd === queuePath(session)
+        : wing ? wing.providers.includes(d.agent)
+        : project !== undefined ? !unit.classList.contains('is-out') && d.cwd === project && (cruisePath !== undefined || d.lane === lane)
+        : d.lane === deckLane && (!plotStatus || plotStatus === d.status);
+      if (hit) { unit.classList.add('is-linked'); count++; }
+    }
+    if (!count) units.classList.remove('previewing');
+    if (session) {
+      units.classList.add('single');
+      const agent = PROVIDER_NAMES[session.provider] || session.provider;
+      const outside = $('#plot-units .is-linked.is-out') ? '范围外 · ' : '';
+      caption.textContent = `${outside}${agent} · ${statusMeta(session).name} · ${sessionHeading(session)}`;
+      $$('.session-card, .plot-next-item', root).forEach(row => {
+        if ((row.dataset.open || row.dataset.uid) === session.uid &&
+          (row.dataset.cwd === undefined || row.dataset.cwd === queuePath(session))) row.classList.add('is-linked');
+      });
+      if (!outside) {
+        $$('[data-cruise-path]', root).find(row => row.dataset.cruisePath === queuePath(session))?.classList.add('is-linked');
+      }
+      const key = PLOT_WINGS.find(w => w.providers.includes(session.provider))?.key;
+      $$('[data-plot-agent]', root).find(row => row.dataset.plotAgent === key)?.classList.add('is-linked');
+    } else if (project !== undefined) {
+      el.classList.add('is-linked');
+      if (cruisePath !== undefined) {
+        $$('.session-card, .project-jump', root).forEach(row => {
+          if ((row.dataset.cwd ?? row.dataset.projectJump) === project) row.classList.add('is-linked');
+        });
+      }
+      caption.textContent = `${shortCwd(project)} · ${count} 个会话`;
+    } else if (wing || deckLane) {
+      const name = wing ? wing.name : $('span', el).textContent;
+      caption.textContent = `${name} · ${count} 个会话`;
+    }
+  }
+  for (const event of ['pointerover','pointerout','focusin','focusout']) {
+    root.addEventListener(event, e => {
+      if (!state.overview || e.pointerType === 'touch') return;
+      const from = item(e.target), to = item(e.relatedTarget);
+      if (from === to) return;
+      if (event === 'pointerout' || event === 'focusout') {
+        if (!to) preview(null);
+      } else preview(from);
+    });
+  }
+}
+
 function bindGlobalEvents() {
+  bindPlotPreview();
+  $('#btn-project-compare').onclick = () => {
+    state.compareProjects = !state.compareProjects;
+    renderBoard();
+    if (state.compareProjects && window.innerWidth <= 900) $('#filter-bar').scrollIntoView({block:'start'});
+  };
+  $$('.sheet-head [data-order]').forEach(btn => {
+    btn.onclick = () => {
+      state.projectOrder = btn.dataset.order;
+      renderBoard();
+      $('#sheet-list').scrollTop = 0;
+      if (window.innerWidth <= 900) $('#filter-bar').scrollIntoView({block:'start'});
+    };
+  });
+  $('#cruise-order').onclick = () => {
+    state.cruiseOrder = state.cruiseOrder === 'recent' ? 'count' : 'recent';
+    renderBoard();
+    $('#lane-autopilot').scrollTop = 0;
+    if (window.innerWidth <= 900 && $('.lane-auto').getBoundingClientRect().top < 112) {
+      $('.lane-auto').scrollIntoView({block:'start'});
+    }
+  };
   $('#btn-theme').onclick = () => applyTheme(state.theme === 'dark' ? 'light' : 'dark');
   $('#btn-refresh').onclick = () => loadOverview(true).then(() => toast('已刷新最新会话状态', 'ok'));
   $('#btn-new-dispatch').onclick = () => openDispatchModal();
@@ -5545,6 +6648,14 @@ function bindGlobalEvents() {
     clearTimeout(plotResizeTimer);
     plotResizeTimer = setTimeout(() => { if (state.overview) renderAll(); }, 180);
   });
+  $('#deck-navigate').onclick = e => {
+    if (e.currentTarget.dataset.open) return; // 交给上面的详情委托
+    state.agentFilter = 'all';
+    state.search = $('#project-search').value = '';
+    switchView('all');
+  };
+  $('#deck-follow').onclick = () => openFollowPicker('projects');
+  $('#deck-dispatch').onclick = () => openDispatchModal();
   $('#deck-detail-action').onclick = () => {
     const uid = $('#deck-detail-action').dataset.uid;
     if (uid) openDrawer(uid);
@@ -5555,12 +6666,13 @@ function bindGlobalEvents() {
   };
   $$('[data-deck-lane]').forEach(btn => {
     btn.onclick = () => {
+      state.compareProjects = false;
       state.mobileLane = btn.dataset.deckLane;
       renderBoard();
       const column = $(`.lane-column[data-lane="${state.mobileLane}"]`);
       column.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
       column.classList.add('deck-highlight');
-      setTimeout(() => column.classList.remove('deck-highlight'), 420);
+      setTimeout(() => column.classList.remove('deck-highlight'), 200);
     };
   });
 
@@ -5569,21 +6681,18 @@ function bindGlobalEvents() {
   });
   $$('.stat-pill').forEach(p => {
     p.onclick = () => {
-      const k = p.dataset.stat;
-      if (k === 'needs_attention') { state.mobileLane = 'needs_attention'; state.agentFilter = 'all'; }
-      else if (k === 'autopilot') { state.mobileLane = 'autopilot'; }
-      else if (k === 'ready_or_done') { state.mobileLane = 'ready_or_done'; }
+      state.compareProjects = false;
+      const key = p.dataset.stat === 'running' ? 'autopilot' : p.dataset.stat;
+      if (key === 'needs_attention') state.agentFilter = 'all';
+      state.mobileLane = key;
       renderAll();
+      const col = $(`.lane-column[data-lane="${key}"]`);
+      $('.lane-cards', col).scrollTop = 0;
+      col.classList.add('deck-highlight');
+      setTimeout(() => col.classList.remove('deck-highlight'), 200);
     };
   });
-  $$('#view-switch button').forEach(b => b.onclick = () => {
-    state.viewMode = b.dataset.view;
-    localStorage.setItem('helm_view_mode', state.viewMode);
-    state.projectFilter = '';
-    state.subFilter = '';
-    state.followedSessionsOnly = false;
-    renderAll();
-  });
+  $$('#view-switch button').forEach(b => b.onclick = () => switchView(b.dataset.view));
   $('#btn-open-follow-picker').onclick = () => { openFollowPicker('projects'); };
   $('#btn-filter-follow').onclick = () => { openFollowPicker('projects'); };
   $$('#follow-picker-modal .fp-tab').forEach(t => t.onclick = () => {
@@ -5603,11 +6712,16 @@ function bindGlobalEvents() {
   });
   $('#btn-fp-browse').onclick = () => {
     const wrap = $('#fp-dir-browser-wrap');
-    if (wrap.classList.contains('hidden')) openFpDirBrowser(followsData().projects[0] || '/Users/simon/Desktop/dev/code');
+    if (wrap.classList.contains('hidden')) {
+      const local = state.overview.projects.find(p => p.followed && (p.providers.length || p.session_count));
+      openFpDirBrowser(local ? local.path : '');
+    }
     else { wrap.classList.add('hidden'); wrap.innerHTML = ''; }
   };
   $('#btn-fp-done').onclick = () => {
     closeModal('follow-picker-modal');
+    state.queueParent = null;
+    state.compareProjects = false;
     state.viewMode = 'followed';
     localStorage.setItem('helm_view_mode', 'followed');
     state.projectFilter = '';
@@ -5618,7 +6732,12 @@ function bindGlobalEvents() {
     toast('已切换到关注视图', 'ok');
   };
   $$('#mobile-lane-tabs .m-lane-btn').forEach(b => {
-    b.onclick = () => { state.mobileLane = b.dataset.lane; renderBoard(); };
+    b.onclick = () => {
+      state.mobileLane = b.dataset.lane;
+      renderBoard();
+      // 切到推进时让第一组进入视口，避免只剩表头。
+      if (state.mobileLane === 'autopilot') $('.lane-auto').scrollIntoView({block: 'nearest'});
+    };
   });
 
   let searchTimer = null;
@@ -5750,7 +6869,7 @@ function bindGlobalEvents() {
     if (e.key === 'Escape') {
       $$('.modal-mask.open').forEach(m => m.classList.remove('open'));
       $('#lightbox').classList.remove('open');
-    if ($('#detail-drawer').classList.contains('open')) closeDrawer();
+      if ($('#detail-drawer').classList.contains('open')) closeDrawer();
     }
   });
 }
